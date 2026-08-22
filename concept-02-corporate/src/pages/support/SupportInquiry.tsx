@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import Reveal from "../../components/Reveal";
 import PageHero from "../../components/PageHero";
-import { Checklist, Section, StepList } from "../../components/PageBlocks";
+import { Checklist, NoteBox, Section, StepList } from "../../components/PageBlocks";
 import { Field, PrivacyConsent, SuccessPanel, inputCls } from "../../components/DemoForm";
 import { replyNotice, ui } from "../../data/site";
 import { supportInquiry as d } from "../../data/support";
@@ -155,6 +155,15 @@ export default function SupportInquiry() {
         </Reveal>
         <Reveal delay={60}>
           <p className="mt-6 text-[0.8438rem] leading-[1.75] text-muted">{replyNotice}</p>
+        </Reveal>
+      </Section>
+
+      {/* 5. 긴급 문의 안내 */}
+      <Section tone="paper" eyebrow="긴급 문의" heading={d.urgent.title}>
+        <Reveal>
+          <NoteBox className="mt-10">
+            <p className="max-w-3xl text-[0.9063rem] leading-[1.85] text-ink/85">{d.urgent.body}</p>
+          </NoteBox>
         </Reveal>
       </Section>
     </>

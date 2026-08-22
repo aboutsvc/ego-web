@@ -52,8 +52,17 @@ export default function SupportAs() {
         </Reveal>
       </Section>
 
-      {/* 3. 데모 폼 */}
-      <Section tone="paper" eyebrow="접수 양식" heading={d.form.title}>
+      {/* 3. 접수 전 준비사항 */}
+      <Section tone="paper" eyebrow="접수 전 준비" heading={d.prepare.title}>
+        <Reveal>
+          <div className="mt-10 border border-line bg-paper p-6 lg:p-8" style={{ borderRadius: "3px" }}>
+            <Checklist items={d.prepare.items} columns={2} />
+          </div>
+        </Reveal>
+      </Section>
+
+      {/* 4. 데모 폼 */}
+      <Section tone="surface" eyebrow="접수 양식" heading={d.form.title}>
         <Reveal>
           <div
             className="mt-10 border border-line bg-paper p-6 shadow-[0_1px_2px_rgba(14,27,51,0.04)] lg:p-9"
@@ -159,8 +168,8 @@ export default function SupportAs() {
         </Reveal>
       </Section>
 
-      {/* 4. 접수 이후 처리 절차 */}
-      <Section tone="surface" eyebrow="처리 절차" heading={d.flow.title}>
+      {/* 5. 접수 이후 처리 절차 */}
+      <Section tone="paper" eyebrow="처리 절차" heading={d.flow.title}>
         <Reveal>
           <div className="mt-10">
             <StepList steps={d.flow.steps} />
@@ -168,8 +177,8 @@ export default function SupportAs() {
         </Reveal>
       </Section>
 
-      {/* 5. 제조사 확인 안내 + 비보장 문구 */}
-      <Section tone="paper" eyebrow="제조사 확인" heading={d.manufacturer.title}>
+      {/* 6. 제조사 확인 안내 + 비보장 문구 */}
+      <Section tone="surface" eyebrow="제조사 확인" heading={d.manufacturer.title}>
         <Reveal>
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="border border-line bg-paper p-7 lg:col-span-7 lg:p-8" style={{ borderRadius: "3px" }}>

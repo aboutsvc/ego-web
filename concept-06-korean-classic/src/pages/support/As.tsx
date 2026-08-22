@@ -4,7 +4,8 @@ import SectionTitle from "../../components/SectionTitle";
 import SubPage from "../../components/SubPage";
 
 /**
- * A/S 접수 — 안전 긴급 안내(최상단) / 접수 가능 요청 / 데모 폼 / 처리 절차 7단계 / 비보장 문구
+ * A/S 접수 — 안전 긴급 안내(최상단) / 접수 가능 요청 / 접수 전 준비사항 / 데모 폼 /
+ * 처리 절차 7단계 / 비보장 문구
  * ⚠️ 데모 폼 — 실제 전송되지 않는다. "24시간 긴급 A/S", "즉시 해결", "무상 교체" 등 표현 금지.
  */
 
@@ -17,6 +18,25 @@ const acceptableRequests = [
   "보증 적용 가능 여부 확인 요청",
   "단종 또는 대체 제품 검토 요청",
   "기존 접수 건의 진행 상황 확인",
+];
+
+const prepareItems = [
+  "제품명 및 제품군",
+  "모델명",
+  "시리얼번호 또는 제조번호",
+  "설치 또는 사용 현장",
+  "구입일 또는 납품 정보 (알고 있는 경우)",
+  "장애 증상",
+  "오류 코드 또는 표시 메시지",
+  "장애 발생 시점",
+  "발생 빈도와 반복 조건",
+  "장애 발생 전후의 작업 또는 환경 변화",
+  "현재 제품 상태와 가동 여부",
+  "제품 명판·외관·표시 화면 사진",
+  "증상을 확인할 수 있는 영상",
+  "이미 시도한 조치",
+  "현장 안전, 생산 또는 운영에 미치는 영향",
+  "담당자 연락처와 연락 가능한 시간",
 ];
 
 const formFields: DemoFormField[] = [
@@ -128,7 +148,17 @@ export function As() {
         따라 달라질 수 있습니다.
       </p>
 
-      {/* ── 3. A/S 접수 양식 (데모 폼) ── */}
+      {/* ── 3. 접수 전 준비사항 ── */}
+      <SectionTitle size="lg" className="mt-12">
+        다음 정보를 준비하면 확인에 도움이 됩니다
+      </SectionTitle>
+      <ul className="list-sq mt-6 grid grid-cols-1 gap-y-2 border border-line bg-white p-5 text-[0.9375rem] text-ink-2 sm:grid-cols-2 sm:gap-x-6">
+        {prepareItems.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+
+      {/* ── 4. A/S 접수 양식 (데모 폼) ── */}
       <SectionTitle size="lg" className="mt-12">
         A/S 접수 작성하기
       </SectionTitle>
@@ -146,7 +176,7 @@ export function As() {
         />
       </div>
 
-      {/* ── 4. 접수 이후 처리 절차 (7단계) ── */}
+      {/* ── 5. 접수 이후 처리 절차 (7단계) ── */}
       <SectionTitle size="lg" className="mt-12">
         접수 후 다음 순서로 확인합니다
       </SectionTitle>
@@ -154,7 +184,7 @@ export function As() {
         <ProcessSteps steps={processStepsData} cols={3} />
       </div>
 
-      {/* ── 5. 제조사 확인·비보장 문구 ── */}
+      {/* ── 6. 제조사 확인·비보장 문구 ── */}
       <SectionTitle size="lg" className="mt-12">
         제품 판단과 처리 방식은 제조사 확인이 필요할 수 있습니다
       </SectionTitle>

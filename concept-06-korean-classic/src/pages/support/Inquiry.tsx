@@ -5,7 +5,8 @@ import SubPage from "../../components/SubPage";
 import { commonCta } from "../../data/content";
 
 /**
- * 제품·견적 문의 — 접수 가능 항목 / 준비 정보 / 데모 폼 / 접수 이후 처리 흐름 5단계
+ * 제품·견적 문의 — 접수 가능 항목 / 준비 정보 / 데모 폼 / 접수 이후 처리 흐름 5단계 /
+ * 긴급 문의 안내
  * ⚠️ 데모 폼 — 실제 전송되지 않는다. 회사 연락처(전화·이메일)는 미확정이므로 표기하지 않는다.
  */
 
@@ -140,6 +141,16 @@ export function Inquiry() {
         <ProcessSteps steps={flowSteps} cols={3} />
       </div>
       <p className="mt-4 text-[0.8125rem] leading-relaxed text-muted">{commonCta.replyNote}</p>
+
+      {/* ── 5. 긴급 문의 안내 ── */}
+      {/* 명세서의 긴급 문의 연락처 안내 문장은 연락처 미확정이므로 제외한다. */}
+      <SectionTitle size="lg" className="mt-12">
+        긴급한 일정 또는 현장 요청이 있는 경우
+      </SectionTitle>
+      <p className="mt-6 border-l-[3px] border-brand bg-surface px-5 py-4 text-[0.9375rem] leading-[1.85] text-ink-2">
+        필요 시점, 제품명·모델, 수량, 현장과 업무 영향을 문의 내용에 구체적으로 적어주세요. 재고,
+        납기와 대응 가능 여부는 확인 후 안내합니다.
+      </p>
     </SubPage>
   );
 }

@@ -5,7 +5,7 @@ import SubPage from "../components/SubPage";
 
 /**
  * 채용정보 — 도입 / 원하는 인재 특성 6 / 인재상 4 / 직무 예시 4("예시 직무" 배지) /
- * 일하는 방식 / 채용 절차 5단계 / 진행 중인 공고 없음 안내 / 공지사항 CTA
+ * 일하는 방식 / 채용 절차 5단계 / 진행 중인 공고 없음 안내 / 지원 방법 / 공지사항 CTA
  * ⚠️ 급여·복리후생·모집 인원·근무지 등은 미확정 — 표기하지 않는다. 상시채용 암시 금지.
  */
 
@@ -182,8 +182,7 @@ export function Careers() {
       <div className="mt-6 flex flex-col items-center justify-center gap-3 border border-line bg-surface px-6 py-14 text-center">
         <p className="text-[1rem] font-bold text-ink">현재 진행 중인 채용공고가 없습니다</p>
         <p className="max-w-[36rem] text-[0.875rem] leading-relaxed text-muted">
-          새로운 채용이 시작되면 이 페이지와 공지사항을 통해 안내드리겠습니다. 지원 서류와 접수
-          방법은 각 채용공고에서 확인해 주세요.
+          새로운 채용이 시작되면 이 페이지와 공지사항을 통해 안내드리겠습니다.
         </p>
         <p className="text-[0.8125rem] text-muted">
           근무 조건과 복리후생은 채용공고 및 전형 과정에서 안내드립니다.
@@ -192,6 +191,12 @@ export function Careers() {
           공지사항 확인하기 <span aria-hidden="true">›</span>
         </Link>
       </div>
+
+      {/* ── 8. 지원 방법 ── */}
+      <p className="mt-4 border-l-[3px] border-brand bg-surface px-5 py-4 text-[0.875rem] leading-[1.85] text-ink-2">
+        지원 서류와 접수 방법은 각 채용공고에서 확인해 주세요. 공고에 안내되지 않은 경로로 제출한
+        서류는 접수되지 않을 수 있습니다.
+      </p>
     </SubPage>
   );
 }
