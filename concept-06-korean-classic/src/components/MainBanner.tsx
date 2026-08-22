@@ -40,7 +40,7 @@ export function MainBanner() {
     <section
       aria-label={ui.mainBanner.label}
       aria-roledescription="carousel"
-      className="relative h-[420px] overflow-hidden bg-brand-navy sm:h-[460px] lg:h-[500px]"
+      className="relative h-[460px] overflow-hidden bg-brand-navy sm:h-[460px] lg:h-[500px]"
     >
       {/* 배경 아트워크 (슬라이드별 교체) */}
       <div key={slide.id} className="slide-fade absolute inset-0">
@@ -53,7 +53,7 @@ export function MainBanner() {
       />
 
       {/* 카피 */}
-      <div className="relative mx-auto flex h-full max-w-[1200px] items-center px-4">
+      <div className="relative mx-auto flex h-full max-w-[1200px] items-center px-4 pb-12 sm:pb-0">
         <div key={`${slide.id}-copy`} className="slide-fade max-w-[38rem]">
           <p className="inline-block border border-white/35 px-3 py-1 text-[0.75rem] font-semibold tracking-[0.1em] text-white/85">
             {slide.eyebrow}
