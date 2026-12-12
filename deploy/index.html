@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EGO — Website Design Concepts</title>
-<meta name="description" content="EGO 기업 웹사이트 디자인 콘셉트 데모" />
+<title>EGO — Final Website &amp; Design Concepts</title>
+<meta name="description" content="EGO 기업 웹사이트 최종안과 디자인 콘셉트 데모" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   :root{
@@ -25,6 +25,8 @@
   main{flex:1; padding:56px 0 40px}
   .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px}
   @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .concept-section{margin-top:36px; padding-top:28px; border-top:1px solid var(--line)}
+  .section-title{font-size:20px; font-weight:700; margin-bottom:16px}
   a.card{
     display:block; text-decoration:none; color:inherit;
     background:var(--surface); border:1px solid var(--line); padding:32px 28px;
@@ -32,9 +34,10 @@
   }
   a.card:hover{border-color:var(--accent); transform:translateY(-2px)}
   .num{font-family:ui-monospace,"SF Mono",Consolas,monospace; font-size:12px; color:var(--muted); letter-spacing:.2em}
-  .card h2{font-size:22px; font-weight:700; margin:10px 0 6px}
+  .card h2,.card h3{font-size:22px; font-weight:700; margin:10px 0 6px}
   .card .theme{font-size:13px; color:var(--accent); margin-bottom:14px}
   .card p{font-size:14px; color:var(--muted); line-height:1.65}
+  .card-action{display:inline-block; margin-top:16px; color:var(--accent); font-size:14px; font-weight:700}
   .swatches{display:flex; gap:6px; margin-top:18px}
   .swatches span{width:22px; height:10px; display:block}
   footer{border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:12.5px; line-height:1.7}
@@ -44,59 +47,72 @@
   <header>
     <div class="wrap">
       <div class="brand">EGO · DESIGN CONCEPTS</div>
-      <h1>EGO<br/>Corporate Website — 6 Design Concepts</h1>
-      <p class="sub">EGO(Energe Goes On)의 새로운 웹사이트를 위한 6가지 디자인 방향 데모입니다. 최종 후보인 <strong>Concept 02·06</strong>은 확정 콘텐츠 명세서(메뉴 구조·페이지 문안)를 반영한 버전이며, 나머지 콘셉트는 초기 디자인 탐색 단계의 데모입니다.</p>
+      <h1>EGO<br/>Corporate Website</h1>
+      <p class="sub">EGO(Energe Goes On) 기업 웹사이트의 <strong>최종안</strong>과 6가지 디자인 콘셉트입니다.</p>
     </div>
   </header>
   <main>
-    <div class="wrap grid">
-      <a class="card" href="./concept-01-industrial/">
-        <div class="num">CONCEPT 01</div>
-        <h2>Industrial</h2>
-        <div class="theme">Heavy Industrial / Plant Engineering</div>
-        <p>다크 차콜 배경, 엔지니어링 그리드와 도면 감성, 인더스트리얼 오렌지 악센트. 대형 플랜트 엔지니어링 기업의 무게감을 전달하는 가장 강한 콘셉트.</p>
-        <div class="swatches"><span style="background:#0C0E10;border:1px solid #333"></span><span style="background:#F26B1D"></span><span style="background:#2A2F34"></span></div>
-      </a>
-      <a class="card" href="./concept-02-corporate/">
-        <div class="num">CONCEPT 02</div>
-        <h2>Corporate</h2>
-        <div class="theme">Trust / Enterprise / Professional · 확정 콘텐츠 반영</div>
-        <p>밝은 배경, 딥 블루 악센트, 정돈된 그리드와 넉넉한 여백. 확정 메뉴 구조와 페이지 문안을 반영한 멀티페이지 최종 후보(모던 스타일).</p>
-        <div class="swatches"><span style="background:#FFFFFF;border:1px solid #ccc"></span><span style="background:#0A3D91"></span><span style="background:#0E1B33"></span></div>
-      </a>
-      <a class="card" href="./concept-03-technology/">
-        <div class="num">CONCEPT 03</div>
-        <h2>Technology</h2>
-        <div class="theme">Smart Power / Digital Infrastructure</div>
-        <p>딥 네이비 배경 위 SCADA 감성의 데이터 플로우 애니메이션과 모니터링 대시보드 목업. 전력 인프라의 디지털 연결성을 보여주는 콘셉트.</p>
-        <div class="swatches"><span style="background:#0A1220;border:1px solid #223"></span><span style="background:#2DD4BF"></span><span style="background:#F59E0B"></span></div>
-      </a>
-      <a class="card" href="./concept-04-minimal/">
-        <div class="num">CONCEPT 04</div>
-        <h2>Minimal</h2>
-        <div class="theme">Premium Industrial Minimalism</div>
-        <p>초대형 타이포그래피와 여백, 웜 뉴트럴 톤. 유럽 엔지니어링 브랜드처럼 설명을 줄이고 브랜드 인식을 극대화하는 에디토리얼 콘셉트.</p>
-        <div class="swatches"><span style="background:#FAF8F5;border:1px solid #ccc"></span><span style="background:#141414"></span><span style="background:#1A3C34"></span></div>
-      </a>
-      <a class="card" href="./concept-05-korean-enterprise/">
-        <div class="num">CONCEPT 05</div>
-        <h2>Korean Enterprise</h2>
-        <div class="theme">한국 대기업 제품 포털 스타일 · 멀티페이지</div>
-        <p>메가메뉴 GNB, 메인 비주얼 슬라이더, 좌측 카테고리 LNB와 breadcrumb — 국내 대기업 전기·전자 제품 포털의 레이아웃 문법을 재현한 멀티페이지 콘셉트.</p>
-        <div class="swatches"><span style="background:#FFFFFF;border:1px solid #ccc"></span><span style="background:#0B4DA2"></span><span style="background:#2F80DE"></span></div>
-      </a>
-      <a class="card" href="./concept-06-korean-classic/">
-        <div class="num">CONCEPT 06</div>
-        <h2>Korean Classic</h2>
-        <div class="theme">전통 한국 기업 홈페이지 스타일 · 확정 콘텐츠 반영</div>
-        <p>메인 배너 슬라이더와 공지사항 박스, 좌측 LNB 서브페이지 — 익숙하고 신뢰감 있는 전형적인 한국 기업 홈페이지 스타일의 멀티페이지 최종 후보(클래식 스타일).</p>
-        <div class="swatches"><span style="background:#FFFFFF;border:1px solid #ccc"></span><span style="background:#1B5AA6"></span><span style="background:#153A66"></span></div>
-      </a>
+    <div class="wrap">
+      <section class="grid" aria-labelledby="final-title">
+        <a class="card" href="./site/" aria-labelledby="final-action" aria-describedby="final-description">
+          <div class="num">CONCEPT 02 기반</div>
+          <h2 id="final-title">최종</h2>
+          <p id="final-description">EGO의 회사소개, 사업영역, 주요 고객·수행실적을 살펴볼 수 있습니다. 고객지원에서는 LS ELECTRIC 제품·견적 문의와 제조사 연계 A/S 절차를 안내합니다.</p>
+          <span class="card-action" id="final-action">최종 사이트 보기 <span aria-hidden="true">→</span></span>
+        </a>
+      </section>
+      <section class="concept-section" aria-labelledby="concept-title">
+        <h2 class="section-title" id="concept-title">디자인 콘셉트</h2>
+        <div class="grid">
+          <a class="card" href="./concept-01-industrial/">
+            <div class="num">CONCEPT 01</div>
+            <h3>Industrial</h3>
+            <div class="theme">Heavy Industrial / Plant Engineering</div>
+            <p>다크 차콜 배경, 엔지니어링 그리드와 도면 감성, 인더스트리얼 오렌지 악센트. 대형 플랜트 엔지니어링 기업의 무게감을 전달하는 가장 강한 콘셉트.</p>
+            <div class="swatches"><span style="background:#0C0E10;border:1px solid #333"></span><span style="background:#F26B1D"></span><span style="background:#2A2F34"></span></div>
+          </a>
+          <a class="card" href="./concept-02-corporate/">
+            <div class="num">CONCEPT 02</div>
+            <h3>Corporate</h3>
+            <div class="theme">Trust / Enterprise / Professional · 확정 콘텐츠 반영</div>
+            <p>밝은 배경, 딥 블루 악센트, 정돈된 그리드와 넉넉한 여백. 확정 메뉴 구조와 페이지 문안을 반영한 멀티페이지 최종 후보(모던 스타일).</p>
+            <div class="swatches"><span style="background:#FFFFFF;border:1px solid #ccc"></span><span style="background:#0A3D91"></span><span style="background:#0E1B33"></span></div>
+          </a>
+          <a class="card" href="./concept-03-technology/">
+            <div class="num">CONCEPT 03</div>
+            <h3>Technology</h3>
+            <div class="theme">Smart Power / Digital Infrastructure</div>
+            <p>딥 네이비 배경 위 SCADA 감성의 데이터 플로우 애니메이션과 모니터링 대시보드 목업. 전력 인프라의 디지털 연결성을 보여주는 콘셉트.</p>
+            <div class="swatches"><span style="background:#0A1220;border:1px solid #223"></span><span style="background:#2DD4BF"></span><span style="background:#F59E0B"></span></div>
+          </a>
+          <a class="card" href="./concept-04-minimal/">
+            <div class="num">CONCEPT 04</div>
+            <h3>Minimal</h3>
+            <div class="theme">Premium Industrial Minimalism</div>
+            <p>초대형 타이포그래피와 여백, 웜 뉴트럴 톤. 유럽 엔지니어링 브랜드처럼 설명을 줄이고 브랜드 인식을 극대화하는 에디토리얼 콘셉트.</p>
+            <div class="swatches"><span style="background:#FAF8F5;border:1px solid #ccc"></span><span style="background:#141414"></span><span style="background:#1A3C34"></span></div>
+          </a>
+          <a class="card" href="./concept-05-korean-enterprise/">
+            <div class="num">CONCEPT 05</div>
+            <h3>Korean Enterprise</h3>
+            <div class="theme">한국 대기업 제품 포털 스타일 · 멀티페이지</div>
+            <p>메가메뉴 GNB, 메인 비주얼 슬라이더, 좌측 카테고리 LNB와 breadcrumb — 국내 대기업 전기·전자 제품 포털의 레이아웃 문법을 재현한 멀티페이지 콘셉트.</p>
+            <div class="swatches"><span style="background:#FFFFFF;border:1px solid #ccc"></span><span style="background:#0B4DA2"></span><span style="background:#2F80DE"></span></div>
+          </a>
+          <a class="card" href="./concept-06-korean-classic/">
+            <div class="num">CONCEPT 06</div>
+            <h3>Korean Classic</h3>
+            <div class="theme">전통 한국 기업 홈페이지 스타일 · 확정 콘텐츠 반영</div>
+            <p>메인 배너 슬라이더와 공지사항 박스, 좌측 LNB 서브페이지 — 익숙하고 신뢰감 있는 전형적인 한국 기업 홈페이지 스타일의 멀티페이지 최종 후보(클래식 스타일).</p>
+            <div class="swatches"><span style="background:#FFFFFF;border:1px solid #ccc"></span><span style="background:#1B5AA6"></span><span style="background:#153A66"></span></div>
+          </a>
+        </div>
+      </section>
     </div>
   </main>
   <footer>
     <div class="wrap">
-      본 페이지와 각 콘셉트는 디자인 데모입니다. 일부 콘텐츠는 데모용 표기이며, 실제 회사 자료 수령 후 교체됩니다.<br/>
+      각 콘셉트는 디자인 데모입니다. 일부 콘텐츠는 데모용 표기이며, 실제 회사 자료 수령 후 교체됩니다.<br/>
       © EGO Design Concepts Demo
     </div>
   </footer>

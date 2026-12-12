@@ -1,7 +1,8 @@
 # EGO Corporate Website — 6 Design Concepts
 
-EGO(Energe Goes On)의 새로운 기업 웹사이트를 위한 **서로 다른 6개의 디자인 콘셉트 데모**입니다.
+EGO(Energe Goes On)의 기업 웹사이트 최종안과 **서로 다른 6개의 디자인 콘셉트 데모**입니다.
 
+- **최종 (`site/`)**: Concept 02를 기반으로 클라이언트 요구사항을 반영하는 작업 버전
 - **Concept 02 · 06 (최종 후보)**: 확정 콘텐츠 명세서(`docs/EGO_website_content_specification.md`)의 메뉴 구조·페이지 문안을 반영한 **멀티페이지** 버전 — 02는 모던 스타일, 06은 전통 한국 기업 홈페이지 스타일
 - **Concept 01 · 03 · 04 · 05**: 초기 디자인 탐색 단계의 데모 (구 EZIO 콘텐츠 유지)
 
@@ -15,8 +16,9 @@ EGO(Energe Goes On)의 새로운 기업 웹사이트를 위한 **서로 다른 6
 
 ```
 /
+├── site/                         # 최종 사이트 (Concept 02 기반)
 ├── concept-01-industrial/        # Heavy Industrial / Plant Engineering (원페이지)
-├── concept-02-corporate/         # Trust / Enterprise / Professional (원페이지)
+├── concept-02-corporate/         # Trust / Enterprise / Professional (멀티페이지)
 ├── concept-03-technology/        # Smart Power / Digital Infrastructure (원페이지)
 ├── concept-04-minimal/           # Premium Industrial Minimalism (원페이지)
 ├── concept-05-korean-enterprise/ # 한국 대기업 제품 포털 스타일 (멀티페이지)
@@ -33,11 +35,11 @@ EGO(Energe Goes On)의 새로운 기업 웹사이트를 위한 **서로 다른 6
 
 ## 실행 방법
 
-각 콘셉트는 독립 실행 가능한 Vite + React + TypeScript + Tailwind CSS 프로젝트입니다. mise를 활성화한 셸에서 저장소 루트의 `mise.toml`에 지정된 Node.js와 Yarn을 설치합니다.
+최종 사이트와 각 콘셉트는 독립 실행 가능한 Vite + React + TypeScript + Tailwind CSS 프로젝트입니다. mise를 활성화한 셸에서 저장소 루트의 `mise.toml`에 지정된 Node.js와 Yarn을 설치합니다.
 
 ```bash
 mise install
-cd concept-01-industrial   # 또는 확인할 콘셉트 디렉토리
+cd site                    # 또는 확인할 콘셉트 디렉토리
 yarn install --immutable
 yarn dev                   # 개발 서버
 yarn build                 # 정적 빌드 → dist/
@@ -47,10 +49,11 @@ yarn build                 # 정적 빌드 → dist/
 
 ### GitHub Pages 배포
 
-`.github/workflows/deploy.yml`이 push 시 4개 콘셉트를 모두 빌드하여 하나의 사이트로 배포합니다.
+`.github/workflows/deploy.yml`이 push 시 최종 사이트와 6개 콘셉트를 빌드하여 하나의 사이트로 배포합니다.
 
 ```
-/                              → 콘셉트 선택 랜딩 페이지
+/                              → 최종 사이트와 콘셉트 선택 페이지
+/site/                         → 최종 사이트
 /concept-01-industrial/        → Concept 01
 /concept-02-corporate/         → Concept 02
 /concept-03-technology/        → Concept 03

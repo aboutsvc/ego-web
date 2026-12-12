@@ -22,11 +22,11 @@ jobs:
 
       - uses: jdx/mise-action@v5.6.0
 
-      - name: Build all concepts
+      - name: Build final site and concepts
         run: |
           mkdir -p _site
           cp deploy/index.html _site/index.html
-          for c in concept-01-industrial concept-02-corporate concept-03-technology concept-04-minimal concept-05-korean-enterprise concept-06-korean-classic; do
+          for c in site concept-01-industrial concept-02-corporate concept-03-technology concept-04-minimal concept-05-korean-enterprise concept-06-korean-classic; do
             echo "=== Building $c ==="
             (cd "$c" && yarn install --immutable && yarn build)
             mkdir -p "_site/$c"
