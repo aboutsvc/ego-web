@@ -20,9 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - uses: jdx/mise-action@v5.6.0
 
       - name: Build all concepts
         run: |
@@ -30,7 +28,7 @@ jobs:
           cp deploy/index.html _site/index.html
           for c in concept-01-industrial concept-02-corporate concept-03-technology concept-04-minimal concept-05-korean-enterprise concept-06-korean-classic; do
             echo "=== Building $c ==="
-            (cd "$c" && yarn install --frozen-lockfile --non-interactive && yarn build)
+            (cd "$c" && yarn install --immutable && yarn build)
             mkdir -p "_site/$c"
             cp -r "$c/dist/." "_site/$c/"
           done

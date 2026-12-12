@@ -33,16 +33,16 @@ EGO(Energe Goes On)의 새로운 기업 웹사이트를 위한 **서로 다른 6
 
 ## 실행 방법
 
-각 콘셉트는 독립 실행 가능한 Vite + React + TypeScript + Tailwind CSS 프로젝트입니다.
+각 콘셉트는 독립 실행 가능한 Vite + React + TypeScript + Tailwind CSS 프로젝트입니다. mise를 활성화한 셸에서 저장소 루트의 `mise.toml`에 지정된 Node.js와 Yarn을 설치합니다.
 
 ```bash
-cd concept-01-industrial   # (또는 02, 03, 04)
-yarn install
+mise install
+cd concept-01-industrial   # 또는 확인할 콘셉트 디렉토리
+yarn install --immutable
 yarn dev                   # 개발 서버
 yarn build                 # 정적 빌드 → dist/
 ```
 
-- Node.js 18+ / Yarn 필요
 - 빌드 결과물은 순수 정적 파일이며 `base: './'` 상대 경로 설정으로 **GitHub Pages 등 어떤 정적 호스팅의 서브 경로에서도 동작**합니다.
 
 ### GitHub Pages 배포
