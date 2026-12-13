@@ -1,8 +1,9 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { matchPath, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
-import { ui } from "./data/site";
+import { company, navItems, ui } from "./data/site";
 import Home from "./pages/Home";
 import AboutIntro from "./pages/about/AboutIntro";
 import AboutVision from "./pages/about/AboutVision";
@@ -18,7 +19,17 @@ import SupportResources from "./pages/support/SupportResources";
 import SupportNotice from "./pages/support/SupportNotice";
 import Careers from "./pages/Careers";
 
+const homeTitle = `${company.name} | LS ELECTRIC 대리점`;
+const pageLinks = navItems.flatMap((item) => item.children ?? [item]);
+
 export default function App() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const page = pageLinks.find((item) => matchPath(item.path, pathname));
+    document.title = page ? `${page.label} | ${company.name}` : homeTitle;
+  }, [pathname]);
+
   return (
     <div className="min-h-screen bg-paper">
       <a
