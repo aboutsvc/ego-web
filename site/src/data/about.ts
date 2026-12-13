@@ -6,7 +6,7 @@
 
 export const aboutIntro = {
   hero: {
-    title: "제품과 현장 사이, 필요한 과정을 이어갑니다",
+    title: "제품 공급부터 현장 지원까지 연결합니다",
     sub: "EGO는 LS ELECTRIC 제품의 상담·견적·공급부터 납품 관리, 현장 요청과 제조사 연계 A/S까지 고객 접점을 담당합니다.",
     cta: { label: "EGO의 사업영역 보기", path: "/business/supply" },
   },
