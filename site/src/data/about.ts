@@ -95,12 +95,15 @@ export const aboutIntro = {
   overview: {
     title: "회사 개요",
     rows: [
-      { label: "회사명", value: company.name },
-      { label: "영문 의미", value: company.englishMeanings.join(" · ") },
+      { label: "회사명", value: `${company.legalName} (${company.name})` },
+      {
+        label: "영문 의미",
+        value: company.englishMeanings.map((meaning) => meaning.replace(/ /g, "\u00A0")).join(", "),
+      },
       { label: "주요 사업", value: company.mainBusiness },
-      { label: "대표이사", value: company.ceoName },
+      { label: "대표이사", value: company.ceoName, to: "/about/executives" },
       { label: "창업", value: company.founded },
-      { label: "사업장", value: company.address },
+      { label: "사업장", value: company.address, to: "/about/workplace" },
     ],
   },
   cta: {
@@ -140,12 +143,12 @@ export const aboutVision = {
     title: "핵심가치",
     cards: [
       {
-        title: "정확성",
-        body: "제품명, 모델, 사양, 수량, 일정과 납품 조건을 확인한 뒤 안내합니다. 불확실한 내용은 추정해 확정하지 않고 제조사 또는 관련 담당자에게 확인합니다.",
+        title: "품질과 정확성",
+        body: "공식 제품 정보를 기준으로 모델, 사양, 수량과 납품 조건을 확인합니다. 검토가 필요한 내용은 제조사에 확인해 안내합니다.",
       },
       {
-        title: "책임 있는 대응",
-        body: "요청을 접수하는 데서 끝내지 않습니다. 담당 범위와 다음 절차를 안내하고, 확인 중인 사항과 진행 상황을 고객이 알 수 있도록 관리합니다.",
+        title: "안전과 책임 있는 대응",
+        body: "안전과 관련된 요청은 긴급도를 확인하고, 제조사 확인이 필요한 사항과 고객에게 안내할 다음 절차를 분명하게 전달합니다.",
       },
       {
         title: "연결과 협업",
@@ -164,7 +167,7 @@ export const aboutVision = {
       { situation: "견적과 주문", standard: "모델, 수량, 조건과 유효기간을 명확히 안내하고 주문 전 내용을 다시 확인합니다." },
       { situation: "납기 관리", standard: "제조사 확인을 기준으로 일정을 안내하고, 변동이 생기면 확인된 내용을 신속히 공유합니다." },
       { situation: "현장 요청", standard: "요청 내용과 긴급도를 파악하고, EGO가 할 수 있는 대응과 추가 확인이 필요한 부분을 구분합니다." },
-      { situation: "장애와 A/S", standard: "제품 정보와 증상을 먼저 확인하고, 직접 보장할 수 없는 수리·교체 결과는 제조사 확인 후 안내합니다." },
+      { situation: "장애와 A/S", standard: "제품 정보와 증상을 확인해 필요한 제조사 지원을 연결합니다. 수리·교체 가능 여부는 제조사 확인 후 안내합니다." },
     ],
   },
   promise: {
@@ -201,8 +204,8 @@ export const aboutExecutives = {
     photo: { src: ceoPortrait, width: 660, height: 877, alt: `${company.ceoName} 대표이사` },
   },
   intro: {
-    title: "확인된 사실과 책임\u00A0있는\u00A0대응을 경영의 기준으로 삼습니다",
-    body: "EGO의 경영진은 고객에게 필요한 제품과 지원 범위를 정확히 안내하고, 견적·발주·납품·후속 요청의 진행을 꾸준히 관리하는 것을 중요하게 생각합니다. 인물별 소개는 확인된 직책과 업무 경험을 중심으로 제공합니다.",
+    title: "EGO를 이끄는 사람들",
+    body: "김광술 대표이사와 김성민 이사가 EGO의 제품 공급과 현장 지원을 이끌고 있습니다.",
   },
   people: [
     {
@@ -231,12 +234,12 @@ export const aboutExecutives = {
   ],
   jointMessage: {
     title: "고객에게 드리는 경영진의 약속",
-    body: "EGO의 경영진은 확인되지 않은 내용을 먼저 약속하지 않겠습니다. 고객의 요구를 정확히 듣고, 제품 공급과 현장 지원에서 EGO가 담당할 수 있는 범위를 분명히 안내하겠습니다. 제조사 확인이 필요한 사항은 협의 과정을 투명하게 공유하고, 고객이 다음 단계를 알 수 있도록 책임 있게 소통하겠습니다.",
+    body: "고객의 요청을 확인한 뒤 EGO가 지원할 수 있는 범위와 다음 절차를 안내하겠습니다. 제조사와 협의 중인 사항과 확인된 결과도 구분해 알려드리겠습니다.",
   },
   cta: {
     title: "EGO의 사업 구조와 실제 담당 업무를 회사소개와 사업영역에서 확인해 보세요.",
     primary: { label: "EGO 소개 보기", path: "/about/intro" },
-    secondary: { label: "제품·견적 문의", path: "/support/inquiry" },
+    secondary: { label: "사업영역 보기", path: "/business/supply" },
   },
 };
 
@@ -249,7 +252,7 @@ const workplaceQuery = encodeURIComponent("경기도 안양시 동안구 평촌�
 
 export const aboutWorkplace = {
   title: "EGO 사업장 안내",
-  visitNote: "방문 상담, 제품 수령 또는 납품은 담당자와 일정을 미리 확인해 주세요.",
+  visitNote: "방문 상담, 제품 수령 또는 납품 일정은 이메일로 미리 확인해 주세요.",
   mapUrl: `https://www.google.com/maps/search/?api=1&query=${workplaceQuery}`,
   mapEmbedUrl: `https://www.google.com/maps?q=${workplaceQuery}&output=embed&hl=ko`,
 };

@@ -11,12 +11,14 @@
 
 export const company = {
   name: "EGO",
+  legalName: "㈜이지오",
   wordmark: "EGO",
   englishMeanings: ["Electric Goes On", "Energy Goes On", "Eco Goes On"],
   meaning: "EGO는 친환경적인 에너지와 전기가 계속되어야 한다는 뜻을 담고 있습니다.",
   ceoName: "김광술",
   founded: "2021년 6월",
   address: "경기도 안양시 동안구 평촌대로 239, 18층 1820호 (비산동 신안메트로칸)",
+  email: "ego-ksoolkim@naver.com",
   // 핵심 포지셔닝 문장
   positioning:
     "EGO는 LS ELECTRIC 제품의 상담·견적·판매부터 발주·납품 관리, 현장 요청 대응과 제조사 연계 A/S까지 고객 접점을 담당하는 산업재 공급·지원 회사입니다.",

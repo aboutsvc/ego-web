@@ -17,6 +17,12 @@ export default function AboutWorkplace() {
                 {company.address}
               </address>
               <p className="mt-2 text-[0.875rem] leading-[1.75] text-muted">{d.visitNote}</p>
+              <a
+                href={`mailto:${company.email}`}
+                className="mt-2 inline-block text-[0.875rem] font-semibold text-brand underline-offset-4 hover:underline"
+              >
+                {company.email}
+              </a>
             </div>
             <a
               href={d.mapUrl}

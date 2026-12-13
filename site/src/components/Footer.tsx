@@ -57,10 +57,16 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/12 py-6">
-          <address className="text-[0.8125rem] leading-[1.7] text-white/65 not-italic">
+          <address className="flex flex-wrap gap-x-8 gap-y-2 text-[0.8125rem] leading-[1.7] text-white/65 not-italic">
             <Link to="/about/workplace" className="transition-colors duration-150 hover:text-white">
               {company.address}
             </Link>
+            <span className="flex flex-wrap gap-x-2">
+              <span>방문 문의</span>
+              <a href={`mailto:${company.email}`} className="transition-colors duration-150 hover:text-white">
+                {company.email}
+              </a>
+            </span>
           </address>
         </div>
 

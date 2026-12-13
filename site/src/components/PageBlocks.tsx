@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import Container from "./Container";
 import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
@@ -116,6 +117,7 @@ export function StepList({ steps }: { steps: readonly Step[] }) {
 export interface InfoRow {
   label: string;
   value: string;
+  to?: string;
   pending?: boolean;
 }
 
@@ -144,6 +146,10 @@ export function InfoTable({ rows }: { rows: readonly InfoRow[] }) {
                 </span>
                 {row.value}
               </span>
+            ) : row.to ? (
+              <Link to={row.to} className="font-medium text-brand underline decoration-brand/40 underline-offset-4 hover:decoration-brand">
+                {row.value}
+              </Link>
             ) : (
               row.value
             )}
