@@ -96,15 +96,20 @@ export default function Home() {
                 </Link>
               </div>
 
-              <Link
-                to={hero.tertiaryLink.path}
-                className="mt-7 inline-flex items-center gap-2 text-[0.875rem] font-semibold text-brand transition-colors duration-150 hover:text-brand-dark"
-              >
-                {hero.tertiaryLink.label}
-                <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" />
-                </svg>
-              </Link>
+              <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3">
+                {hero.companyLinks.map(({ path, label }) => (
+                  <Link
+                    key={path}
+                    to={path}
+                    className="inline-flex items-center gap-2 text-[0.875rem] font-semibold text-brand transition-colors duration-150 hover:text-brand-dark"
+                  >
+                    {label}
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                      <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" />
+                    </svg>
+                  </Link>
+                ))}
+              </div>
             </div>
 
             {/* 우 — 산업 현장 비주얼 */}
@@ -152,7 +157,7 @@ export default function Home() {
       {/* ── 2. LS ELECTRIC–EGO–고객 현장 관계 ── */}
       <section className="border-b border-line bg-paper py-16 lg:py-24">
         <Container>
-          <SectionHeader eyebrow="Connection" heading={relation.title} lead={relation.lead} />
+          <SectionHeader eyebrow="사업 구조" heading={relation.title} lead={relation.lead} />
           <Reveal>
             <div className="mt-10 border border-line bg-paper p-4 sm:p-6 lg:p-8" style={{ borderRadius: "3px" }}>
               <div className="flex flex-col lg:flex-row lg:items-stretch">
@@ -227,7 +232,7 @@ export default function Home() {
       {/* ── 4. 사업영역 3개 카드 ── */}
       <section className="border-b border-line bg-paper py-16 lg:py-24">
         <Container>
-          <SectionHeader eyebrow="Business" heading={businessCards.title} lead={businessCards.lead} />
+          <SectionHeader eyebrow="공급 및 지원" heading={businessCards.title} lead={businessCards.lead} />
           <div className="mt-10 grid grid-cols-1 gap-px border border-line bg-line lg:grid-cols-3">
             {businessCards.cards.map((card, i) => (
               <Reveal key={card.no} delay={i * 60} className="h-full">
@@ -277,16 +282,24 @@ export default function Home() {
               <p className="mt-5 max-w-xl border-l-2 border-brand pl-4 text-[0.8438rem] leading-[1.75] text-ink/75">
                 {dealerRole.caution}
               </p>
-              <Link
-                to={dealerRole.cta.path}
-                className="mt-8 inline-flex items-center gap-2 bg-brand px-6 py-3 text-[0.875rem] font-semibold text-white transition-colors duration-150 hover:bg-brand-dark"
-                style={{ borderRadius: "3px" }}
-              >
-                {dealerRole.cta.label}
-                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" />
-                </svg>
-              </Link>
+              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <Link
+                  to={dealerRole.cta.path}
+                  className="inline-flex items-center gap-2 bg-brand px-6 py-3 text-[0.875rem] font-semibold text-white transition-colors duration-150 hover:bg-brand-dark"
+                  style={{ borderRadius: "3px" }}
+                >
+                  {dealerRole.cta.label}
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" />
+                  </svg>
+                </Link>
+                <Link
+                  to={dealerRole.visionLink.path}
+                  className="text-[0.875rem] font-semibold text-brand underline-offset-4 hover:underline"
+                >
+                  {dealerRole.visionLink.label}
+                </Link>
+              </div>
             </Reveal>
 
             <Reveal className="lg:col-span-6" delay={80}>
@@ -344,7 +357,7 @@ export default function Home() {
       {/* ── 7. 문의 유형별 빠른 연결 ── */}
       <section className="border-b border-line bg-surface py-16 lg:py-24">
         <Container>
-          <SectionHeader eyebrow="Support" heading={quickInquiry.title} />
+          <SectionHeader eyebrow="고객지원" heading={quickInquiry.title} />
           <div className="mt-10 grid grid-cols-1 gap-px border border-line bg-line lg:grid-cols-3">
             {quickInquiry.cards.map((card, i) => (
               <Reveal key={i} delay={i * 60} className="h-full">
@@ -371,10 +384,11 @@ export default function Home() {
       {/* ── 8. 하단 통합 CTA ── */}
       <CtaBanner
         title={bottomCta.title}
-        body={bottomCta.body}
         note={bottomCta.contactNote}
         primary={bottomCta.primary}
         secondary={bottomCta.secondary}
+        showReplyNotice={false}
+        tone="paper"
       />
     </>
   );
