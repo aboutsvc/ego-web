@@ -3,7 +3,6 @@ import PageHero from "../../components/PageHero";
 import CtaBanner from "../../components/CtaBanner";
 import { CardGrid, Checklist, InfoTable, Section, SubjectTable } from "../../components/PageBlocks";
 import { aboutIntro as d } from "../../data/about";
-import { company } from "../../data/site";
 
 export default function AboutIntro() {
   return (
@@ -53,20 +52,14 @@ export default function AboutIntro() {
       </Section>
 
       {/* 3. EGO의 뜻 */}
-      <Section tone="paper" heading="EGO의 뜻" lead={company.meaning}>
-        <Reveal>
-          <ul lang="en" className="mt-8 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-3">
-            {company.englishMeanings.map((meaning) => (
-              <li key={meaning} className="bg-surface px-6 py-5 text-[1.125rem] font-bold text-brand lg:px-8 lg:py-7">
-                {meaning}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+      <Section tone="paper" eyebrow="EGO의 뜻" heading={d.meaning.title} lead={d.meaning.lead}>
+        <div className="mt-10">
+          <CardGrid cards={d.meaning.cards} columns={3} />
+        </div>
       </Section>
 
       {/* 4. 공급 전후 담당 업무 */}
-      <Section tone="paper" eyebrow="담당 업무" heading={d.phases.title}>
+      <Section tone="surface" eyebrow="담당 업무" heading={d.phases.title}>
         <div className="mt-10 grid grid-cols-1 gap-px border border-line bg-line lg:grid-cols-3">
           {d.phases.groups.map((group, i) => (
             <Reveal key={group.label} delay={i * 60} className="h-full">
@@ -89,14 +82,14 @@ export default function AboutIntro() {
       </Section>
 
       {/* 5. 고객에게 제공하는 가치 */}
-      <Section tone="surface" eyebrow="제공 가치" heading={d.values.title}>
+      <Section tone="paper" eyebrow="제공 가치" heading={d.values.title}>
         <div className="mt-10">
           <CardGrid cards={d.values.cards} columns={4} />
         </div>
       </Section>
 
       {/* 6. 대표이사 메시지 */}
-      <Section tone="paper">
+      <Section tone="surface">
         <Reveal>
           <div className="bg-navy p-7 lg:p-12" style={{ borderRadius: "3px" }}>
             <p className="text-[0.6875rem] font-semibold tracking-[0.16em] text-white/55 uppercase">
@@ -120,7 +113,7 @@ export default function AboutIntro() {
       </Section>
 
       {/* 7. 회사 개요 */}
-      <Section tone="surface" eyebrow="회사 개요" heading={d.overview.title}>
+      <Section tone="paper" eyebrow="회사 개요" heading={d.overview.title}>
         <Reveal>
           <div className="mt-10 border border-line bg-paper p-6 lg:p-8" style={{ borderRadius: "3px" }}>
             <InfoTable rows={d.overview.rows} />
