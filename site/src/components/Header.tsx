@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import egoLogo from "../assets/ego-logo.png";
 import lsElectricLogo from "../assets/ls-electric-logo.png";
 import Container from "./Container";
+import Logo from "./Logo";
 import { company, headerCta, headerSubCta, navItems, ui } from "../data/site";
 
 export default function Header() {
@@ -57,10 +57,8 @@ export default function Header() {
         <Container>
           <div className="flex h-16 items-center justify-between gap-2 lg:h-[72px]">
             <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-              <Link to="/" aria-label={`${company.wordmark} 홈`}>
-                <img src={egoLogo} width={196} height={110} alt="" className="h-8 w-auto sm:h-10" />
-              </Link>
-              <div className="flex flex-col items-start gap-1 border-l border-line pl-2 sm:pl-4">
+              <Logo className="h-8 sm:h-11" />
+              <div className="flex cursor-default flex-col items-start gap-1 border-l border-line pl-2 sm:pl-4">
                 <img
                   src={lsElectricLogo}
                   width={765}

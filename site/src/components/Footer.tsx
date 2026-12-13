@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Container from "./Container";
 import Logo from "./Logo";
-import { footer, navItems } from "../data/site";
+import { company, footer, navItems } from "../data/site";
 
 export default function Footer() {
   return (
@@ -10,7 +10,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 py-14 lg:grid-cols-12 lg:gap-8 lg:py-16">
           {/* 브랜드 */}
           <div className="lg:col-span-4">
-            <Logo tone="light" />
+            <div className="flex items-center gap-3">
+              <Logo className="h-[60px] rounded-sm bg-paper p-2" />
+              <span className="hidden text-[0.5625rem] tracking-[0.18em] text-white/55 uppercase sm:block">
+                {company.englishMeaning}
+              </span>
+            </div>
             <p className="mt-6 max-w-sm text-[0.875rem] leading-[1.8] text-white/60">
               {footer.intro}
             </p>
