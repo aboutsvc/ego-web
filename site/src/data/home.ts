@@ -1,7 +1,9 @@
-/** 홈페이지 콘텐츠 — EGO 콘텐츠 명세서 §6 "실제 콘텐츠 문안" 그대로 사용 */
+/** 홈페이지 콘텐츠 — EGO 콘텐츠 명세서 §6 및 클라이언트 수정 사항 반영 */
+
+import { company } from "./site";
 
 export const hero = {
-  title: "LS ELECTRIC 제품과 고객 현장을 잇는 EGO",
+  title: company.slogan,
   body: "고객이 필요한 제품을 정확히 확인하고, 견적과 발주, 납품 관리까지 이어갑니다. 납품 이후의 제품 관련 요청과 장애도 접수해 필요한 제조사 지원을 연결합니다.",
   englishMeaning: "Energe Goes On",
   primaryCta: { label: "제품·견적 문의", path: "/support/inquiry" },
@@ -18,7 +20,7 @@ export const heroFacts = [
 ];
 
 export const relation = {
-  title: "제품 공급 전후의 고객 접점을 하나로 잇습니다",
+  title: "제품 공급 전후의 고객 접점을 연결합니다",
   lead: "제품을 선택하는 단계부터 납품 이후의 제품 관련 문의까지, EGO가 고객과 LS ELECTRIC 사이의 진행을 연결합니다.",
   steps: [
     {

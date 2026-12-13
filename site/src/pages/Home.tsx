@@ -64,7 +64,7 @@ export default function Home() {
               </div>
 
               <h1
-                className="mt-5 font-bold tracking-[-0.02em] text-ink"
+                className="mt-5 font-bold break-keep tracking-[-0.02em] text-ink"
                 style={{ fontSize: "clamp(2rem, 3.8vw, 3.25rem)", lineHeight: 1.2 }}
               >
                 {hero.title}

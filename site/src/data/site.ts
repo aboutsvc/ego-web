@@ -18,9 +18,9 @@ export const company = {
   positioning:
     "EGO는 LS ELECTRIC 제품의 상담·견적·판매부터 발주·납품 관리, 현장 요청 대응과 제조사 연계 A/S까지 고객 접점을 담당하는 산업재 공급·지원 회사입니다.",
   // 메인 슬로건
-  slogan: "LS ELECTRIC 제품과 고객 현장을 잇는 EGO",
+  slogan: "LS ELECTRIC 제품과 고객 현장을 연결하는 EGO",
   // 헤더 보조 문구
-  headerTagline: "LS ELECTRIC 제품 공급과 현장 지원을 잇는 EGO",
+  headerTagline: "LS ELECTRIC 제품 공급과 현장 지원을 연결하는 EGO",
   // 푸터 소개문
   footerIntro:
     "EGO는 LS ELECTRIC 제품의 상담·견적·판매, 발주·납품 관리, 현장 요청 대응과 제조사 연계 A/S를 지원하는 대리점입니다.",
