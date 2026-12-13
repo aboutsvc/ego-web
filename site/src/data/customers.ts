@@ -47,7 +47,7 @@ export const customersPage = {
   },
   // 프로젝트 상세 미확정 — 집약형 사례 카드 1개 (기간 숨김)
   caseCard: {
-    title: "GS칼텍스 현장 제품 공급 및 지원 경험",
+    title: "GS칼텍스 현장 제품\u00A0공급 및 지원 경험",
     rows: [
       { label: "제품", value: "LS ELECTRIC 시스템 및 전기 제품 관련" },
       { label: "역할", value: "요구사항과 견적 대응, 발주·납기 관리, 제품 납품, 현장 요청, 장애 및 A/S 지원, 제조사 커뮤니케이션" },

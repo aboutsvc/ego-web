@@ -2,7 +2,7 @@
 
 export const careersPage = {
   hero: {
-    title: "정확한 업무와 책임 있는 대응을 함께 만들어갈 사람",
+    title: "정확한 업무와 책임\u00A0있는\u00A0대응을 함께\u00A0만들어갈\u00A0사람",
     sub: "EGO는 고객의 요구를 세심하게 듣고, 제품 공급과 현장 지원의 각 단계를 끝까지 확인하는 동료를 찾습니다.",
     cta: { label: "진행 중인 채용 확인", targetId: "openings" },
   },

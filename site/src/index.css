@@ -65,6 +65,16 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    text-wrap: balance;
+  }
+
+  :where(p, li, dd, td) {
+    text-wrap: pretty;
   }
 
   /* 앵커 스크롤 시 sticky 헤더에 가려지지 않도록 (모바일 64px / 데스크톱 36+72px) */
