@@ -127,8 +127,8 @@ export const aboutIntro = {
 
 export const aboutVision = {
   hero: {
-    title: "고객의 기대를 뛰어넘는 혁신으로 새로운 미래를 선도합니다",
-    sub: "스마트 에너지가 세상 모든 곳을 밝힐 수 있도록 LS ELECTRIC과 함께하겠습니다.",
+    title: "정확한 공급과 책임\u00A0있는\u00A0대응으로 신뢰를 이어갑니다",
+    sub: "고객의 기대를 뛰어넘는 혁신으로 새로운 미래를 선도하고 스마트 에너지가 세상 모든 곳을 밝히도록 , 스마트 에너지 글로벌 리더 LS Electric의 파트너로서 함께 하겠습니다.",
     cta: { label: "EGO의 사업 방식 보기", path: "/business/supply" },
   },
   intro: {
@@ -137,9 +137,8 @@ export const aboutVision = {
   },
   vision: {
     label: "비전",
-    statement:
-      "고객의 기대를 뛰어넘는 혁신으로 새로운 미래를 선도하고 스마트 에너지가 세상 모든 곳을 밝히도록 , 스마트 에너지 글로벌 리더 LS Electric의 파트너로서 함께 하겠습니다.",
-    desc: "EGO는 스마트 에너지 글로벌 리더 LS ELECTRIC의 대리점으로서 필요한 제품을 정확히 확인하고, 공급 과정과 납품 이후의 요청까지 책임 있게 관리하겠습니다.",
+    statement: "제품 공급과 현장 지원을 꾸준히 연결해 고객의 안정적인 운영에 기여합니다.",
+    desc: "고객에게 필요한 제품을 정확히 확인하고, 공급 과정과 납품 이후의 요청까지 책임 있게 관리하겠습니다.",
   },
   mission: {
     label: "미션",
