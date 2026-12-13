@@ -14,46 +14,34 @@ export default function AboutExecutives() {
         primary={d.hero.cta}
       />
 
-      {/* 1. 도입 */}
-      <Section tone="paper">
-        <Reveal>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-5">
-              <p className="text-[0.6875rem] font-semibold tracking-[0.2em] text-brand uppercase">
-                경영진
-              </p>
-              <h2 className="mt-3 text-[1.5rem] leading-[1.35] font-bold tracking-[-0.015em] text-ink sm:text-[1.75rem]">
-                {d.intro.title}
-              </h2>
-              <div className="mt-6 h-[3px] w-14 bg-brand" aria-hidden="true" />
+      {/* 1. 대표이사 메시지 */}
+      <Section tone="paper" eyebrow="대표이사 메시지" heading={d.ceoMessage.title}>
+        <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="lg:col-span-7">
+            <p className="text-[1.125rem] leading-[1.7] font-bold text-ink lg:text-[1.25rem]">
+              {d.ceoMessage.greeting}
+            </p>
+            <div className="mt-5 space-y-4 text-[0.9688rem] leading-[1.9] text-ink/85">
+              {d.ceoMessage.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
-            <div className="lg:col-span-7">
-              <p className="text-[0.9688rem] leading-[1.9] text-ink/85">{d.intro.body}</p>
-            </div>
-          </div>
-        </Reveal>
+            <p className="mt-7 border-t border-line pt-5 text-right text-[0.9375rem] font-semibold text-ink">
+              {d.ceoMessage.signature}
+            </p>
+          </Reveal>
+          <Reveal delay={60} className="order-first mx-auto w-full max-w-[380px] lg:order-none lg:col-span-5 lg:mr-0">
+            <img {...d.ceoMessage.photo} loading="lazy" className="block h-auto w-full rounded-sq" />
+          </Reveal>
+        </div>
       </Section>
 
-      {/* 2. 인물 카드 */}
-      <Section tone="surface" eyebrow="People" heading="경영진 소개">
+      {/* 2. 경영진 프로필 */}
+      <Section tone="surface" eyebrow="경영진 프로필" heading={d.intro.title} lead={d.intro.body}>
         <div className="mt-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-8">
           {d.people.map((person, i) => (
             <Reveal key={person.name} delay={i * 60}>
               <article className="rounded-sq border border-line bg-paper p-6 lg:p-8">
-                <div className="flex items-center gap-5 sm:gap-6">
-                  {person.photo && (
-                    <img
-                      {...person.photo}
-                      alt={`${person.name} ${person.position}`}
-                      loading="lazy"
-                      className="h-auto w-28 shrink-0 rounded-sq sm:w-36"
-                    />
-                  )}
-                  <div>
-                    <p className="text-[0.75rem] font-semibold text-brand">{person.position}</p>
-                    <h3 className="mt-2 text-[1.5rem] font-bold text-ink">{person.name}</h3>
-                  </div>
-                </div>
+                <p className="text-[0.75rem] font-semibold text-brand">{person.position}</p>
+                <h3 className="mt-2 text-[1.5rem] font-bold text-ink">{person.name}</h3>
                 <dl className="mt-6 border-t border-line">
                   <div className="grid gap-2 border-b border-line py-4 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
                     <dt className="text-[0.8125rem] leading-[1.7] font-semibold text-muted">학력</dt>

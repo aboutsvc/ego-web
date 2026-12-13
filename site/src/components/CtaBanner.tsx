@@ -16,6 +16,7 @@ export default function CtaBanner({
   primary,
   secondary,
   showReplyNotice = true,
+  tone = "surface",
 }: {
   title: string;
   body?: string;
@@ -23,9 +24,10 @@ export default function CtaBanner({
   primary: CtaLink;
   secondary?: CtaLink;
   showReplyNotice?: boolean;
+  tone?: "paper" | "surface";
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-surface">
+    <section className={`relative overflow-hidden border-b border-line ${tone === "paper" ? "bg-paper" : "bg-surface"}`}>
       <div aria-hidden="true" className="grid-bg absolute inset-0 opacity-60" />
       <Container className="relative">
         <Reveal>

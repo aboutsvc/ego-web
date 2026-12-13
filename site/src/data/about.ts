@@ -92,17 +92,6 @@ export const aboutIntro = {
       },
     ],
   },
-  ceoMessage: {
-    title: "품질과 안전을 최우선 가치로 삼겠습니다",
-    paragraphs: [
-      `안녕하십니까. ㈜이지오 대표이사 ${company.ceoName}입니다.`,
-      "LS ELECTRIC은 지난 50년간 전력 인프라에서 축적해 온 기술력과 경험을 바탕으로 전력 인프라 수요 대전환 시대를 준비하고 있습니다.",
-      "국내외 전력산업에서 쌓아 온 LS ELECTRIC의 경쟁력을 바탕으로, ㈜이지오는 대리점으로서 변화에 대비하고 고객의 요청에 함께 대응하겠습니다.",
-      "전력 인프라 혁신을 주도하는 글로벌 에너지 솔루션 기업의 가치를 품질과 안전을 최우선으로 삼아 전하겠습니다.",
-      "감사합니다.",
-    ],
-    signature: `㈜이지오 대표이사 ${company.ceoName}`,
-  },
   overview: {
     title: "회사 개요",
     rows: [
@@ -199,6 +188,18 @@ export const aboutExecutives = {
     sub: "EGO의 경영진은 고객 요청을 정확히 듣고 제품 공급과 후속 대응의 각 단계를 책임 있게 관리하는 회사를 만들어갑니다.",
     cta: { label: "EGO 소개 보기", path: "/about/intro" },
   },
+  ceoMessage: {
+    title: "품질과 안전을 최우선 가치로 삼겠습니다",
+    greeting: `안녕하십니까. ㈜이지오 대표이사 ${company.ceoName}입니다.`,
+    paragraphs: [
+      "LS ELECTRIC은 지난 50년간 전력 인프라에서 축적해 온 기술력과 경험을 바탕으로 전력 인프라 수요 대전환 시대를 준비하고 있습니다.",
+      "LS ELECTRIC이 국내외 전력산업 대표기업으로 쌓아 온 경쟁력을 바탕으로, ㈜이지오도 파트너사로서 함께 준비하고 대응해 드리겠습니다.",
+      "전력 인프라 혁신을 주도하는 글로벌 에너지 솔루션 기업의 가치를 품질과 안전을 최우선으로 삼아 전해 드리겠습니다.",
+      "감사합니다.",
+    ],
+    signature: `㈜이지오 대표이사 ${company.ceoName}`,
+    photo: { src: ceoPortrait, width: 660, height: 877, alt: `${company.ceoName} 대표이사` },
+  },
   intro: {
     title: "확인된 사실과 책임\u00A0있는\u00A0대응을 경영의 기준으로 삼습니다",
     body: "EGO의 경영진은 고객에게 필요한 제품과 지원 범위를 정확히 안내하고, 견적·발주·납품·후속 요청의 진행을 꾸준히 관리하는 것을 중요하게 생각합니다. 인물별 소개는 확인된 직책과 업무 경험을 중심으로 제공합니다.",
@@ -207,7 +208,6 @@ export const aboutExecutives = {
     {
       position: "대표이사",
       name: company.ceoName,
-      photo: { src: ceoPortrait, width: 660, height: 877 },
       education: "동성고, 아주대 기계공학과",
       career: [
         { period: "현재", description: "㈜이지오 대표이사" },

@@ -88,32 +88,8 @@ export default function AboutIntro() {
         </div>
       </Section>
 
-      {/* 6. 대표이사 메시지 */}
-      <Section tone="surface">
-        <Reveal>
-          <div className="bg-navy p-7 lg:p-12" style={{ borderRadius: "3px" }}>
-            <p className="text-[0.6875rem] font-semibold tracking-[0.16em] text-white/55 uppercase">
-              대표이사 메시지
-            </p>
-            <h2 className="mt-4 max-w-2xl text-[1.375rem] leading-[1.4] font-bold text-white sm:text-[1.5rem]">
-              {d.ceoMessage.title}
-            </h2>
-            <blockquote className="mt-7 max-w-3xl space-y-4">
-              {d.ceoMessage.paragraphs.map((p, i) => (
-                <p key={i} className="text-[0.9375rem] leading-[1.9] text-white/85">
-                  {p}
-                </p>
-              ))}
-            </blockquote>
-            <p className="mt-7 border-t border-white/15 pt-5 text-[0.875rem] font-semibold text-white/70">
-              {d.ceoMessage.signature}
-            </p>
-          </div>
-        </Reveal>
-      </Section>
-
-      {/* 7. 회사 개요 */}
-      <Section tone="paper" eyebrow="회사 개요" heading={d.overview.title}>
+      {/* 6. 회사 개요 */}
+      <Section tone="surface" eyebrow="회사 개요" heading={d.overview.title}>
         <Reveal>
           <div className="mt-10 border border-line bg-paper p-6 lg:p-8" style={{ borderRadius: "3px" }}>
             <InfoTable rows={d.overview.rows} />
@@ -122,6 +98,7 @@ export default function AboutIntro() {
       </Section>
 
       <CtaBanner
+        tone="paper"
         title={d.cta.title}
         primary={d.cta.primary}
         secondary={d.cta.secondary}
