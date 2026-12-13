@@ -56,11 +56,13 @@ export default function Home() {
         <Container className="relative">
           <div className="grid grid-cols-1 items-center gap-10 py-14 lg:grid-cols-12 lg:gap-12 lg:py-24">
             <div className="lg:col-span-6 lg:pr-6">
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="block h-px w-8 bg-brand" />
-                <p className="text-[0.6875rem] font-semibold tracking-[0.2em] text-brand uppercase">
-                  {hero.englishMeaning}
-                </p>
+              <div className="flex items-start gap-3">
+                <span aria-hidden="true" className="mt-2 block h-px w-8 shrink-0 bg-brand" />
+                <ul lang="en" className="flex flex-wrap gap-x-3 gap-y-1 text-[0.6875rem] font-semibold tracking-[0.12em] text-brand uppercase">
+                  {hero.englishMeanings.map((meaning) => (
+                    <li key={meaning} className="whitespace-nowrap">{meaning}</li>
+                  ))}
+                </ul>
               </div>
 
               <h1

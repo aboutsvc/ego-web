@@ -12,9 +12,9 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
               <Logo className="h-[60px] rounded-sm bg-paper p-2" />
-              <span className="hidden text-[0.5625rem] tracking-[0.18em] text-white/55 uppercase sm:block">
-                {company.englishMeaning}
-              </span>
+              <ul lang="en" className="space-y-0.5 text-[0.625rem] tracking-[0.12em] text-white/65 uppercase">
+                {company.englishMeanings.map((meaning) => <li key={meaning}>{meaning}</li>)}
+              </ul>
             </div>
             <p className="mt-6 max-w-sm text-[0.875rem] leading-[1.8] text-white/60">
               {footer.intro}
@@ -56,11 +56,12 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* 회사 정보 — 미확정 항목은 표기하지 않음 */}
         <div className="border-t border-white/12 py-6">
-          <p className="text-[0.8125rem] leading-[1.7] text-white/55">
-            {footer.companyInfoPending}
-          </p>
+          <address className="text-[0.8125rem] leading-[1.7] text-white/65 not-italic">
+            <Link to="/about/workplace" className="transition-colors duration-150 hover:text-white">
+              {company.address}
+            </Link>
+          </address>
         </div>
 
         {/* 데모 고지 + 저작권 */}

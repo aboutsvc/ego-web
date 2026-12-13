@@ -5,7 +5,7 @@ import { company } from "./site";
 export const hero = {
   title: company.slogan,
   body: "고객이 필요한 제품을 정확히 확인하고, 견적과 발주, 납품 관리까지 이어갑니다. 납품 이후의 제품 관련 요청과 장애도 접수해 필요한 제조사 지원을 연결합니다.",
-  englishMeaning: "Energe Goes On",
+  englishMeanings: company.englishMeanings,
   primaryCta: { label: "제품·견적 문의", path: "/support/inquiry" },
   secondaryCta: { label: "A/S 접수", path: "/support/as" },
   tertiaryLink: { label: "EGO의 역할 알아보기", path: "/about/intro" },
@@ -13,9 +13,9 @@ export const hero = {
 
 // 히어로 하단 밴드 — 확정된 회사 사실만 표기
 export const heroFacts = [
-  { label: "회사명", value: "EGO" },
-  { label: "영문 의미", value: "Energe Goes On" },
-  { label: "주요 사업", value: "LS ELECTRIC 제품 상담·견적·판매, 발주·납품 관리, 현장 요청 대응, 제조사 연계 A/S 지원" },
+  { label: "회사명", value: company.name },
+  { label: "EGO의 뜻", value: company.meaning },
+  { label: "주요 사업", value: company.mainBusiness },
   { label: "주요 고객", value: "GS칼텍스" },
 ];
 

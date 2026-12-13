@@ -1,4 +1,7 @@
-/** 회사소개 콘텐츠 — EGO 콘텐츠 명세서 §7 "실제 콘텐츠 문안" 그대로 사용 */
+/** 회사소개 콘텐츠 — EGO 콘텐츠 명세서, 웹사이트 자료 Rev2 및 명함 시안 기준 */
+
+import ceoPortrait from "../assets/ceo-portrait.jpeg";
+import { company } from "./site";
 
 /* ──────────────────────────────────────────────
  * EGO 소개 (/about/intro)
@@ -72,28 +75,25 @@ export const aboutIntro = {
     ],
   },
   ceoMessage: {
-    title: "정확한 공급과 책임\u00A0있는\u00A0대응으로 신뢰를 이어가겠습니다",
+    title: "품질과 안전을 최우선 가치로 삼겠습니다",
     paragraphs: [
-      "안녕하십니까. EGO를 찾아주셔서 감사합니다.",
-      "EGO는 고객이 필요로 하는 LS ELECTRIC 제품을 정확히 확인하고, 견적과 발주, 납품 과정이 원활하게 이어지도록 책임 있게 대응하고 있습니다. 납품 이후의 현장 요청과 제품 관련 문제도 고객의 접점에서 듣고, 필요한 제조사 지원과 협의를 연결하겠습니다.",
-      "가능한 범위를 분명히 안내하고 약속한 진행을 꾸준히 관리함으로써, 오래 신뢰할 수 있는 공급·\u2060지원 회사가 되겠습니다.",
+      `안녕하십니까. ㈜이지오 대표이사 ${company.ceoName}입니다.`,
+      "LS ELECTRIC은 지난 50년간 전력 인프라에서 축적해 온 기술력과 경험을 바탕으로 전력 인프라 수요 대전환 시대를 준비하고 있습니다.",
+      "국내외 전력산업에서 쌓아 온 LS ELECTRIC의 경쟁력을 바탕으로, ㈜이지오는 대리점으로서 변화에 대비하고 고객의 요청에 함께 대응하겠습니다.",
+      "전력 인프라 혁신을 주도하는 글로벌 에너지 솔루션 기업의 가치를 품질과 안전을 최우선으로 삼아 전하겠습니다.",
+      "감사합니다.",
     ],
-    signature: "EGO 대표이사", // 이름 미확정 — 직함만 표기
+    signature: `㈜이지오 대표이사 ${company.ceoName}`,
   },
   overview: {
     title: "회사 개요",
     rows: [
-      { label: "회사명", value: "EGO", pending: false },
-      { label: "영문 의미", value: "Energe Goes On", pending: false },
-      {
-        label: "주요 사업",
-        value: "LS ELECTRIC 제품 상담·견적·판매, 발주·납품 관리, 현장 요청 대응, 제조사 연계 A/S 지원",
-        pending: false,
-      },
-      { label: "대표이사", value: "확정 후 게재 예정", pending: true },
-      { label: "설립", value: "확정 후 게재 예정", pending: true },
-      { label: "사업장", value: "확정 후 게재 예정", pending: true },
-      { label: "대표 연락처", value: "확정 후 게재 예정", pending: true },
+      { label: "회사명", value: company.name },
+      { label: "영문 의미", value: company.englishMeanings.join(" · ") },
+      { label: "주요 사업", value: company.mainBusiness },
+      { label: "대표이사", value: company.ceoName },
+      { label: "창업", value: company.founded },
+      { label: "사업장", value: company.address },
     ],
   },
   cta: {
@@ -109,18 +109,18 @@ export const aboutIntro = {
 
 export const aboutVision = {
   hero: {
-    title: "정확한 공급과 책임\u00A0있는\u00A0대응으로 신뢰를 이어갑니다",
-    sub: "고객의 요구를 정확히 확인하고, 제품 공급의 각 단계와 후속 지원을 꾸준히 연결하는 것이 EGO의 경영 원칙입니다.",
+    title: "고객의 기대를 뛰어넘는 혁신으로 새로운 미래를 선도합니다",
+    sub: "스마트 에너지가 세상 모든 곳을 밝힐 수 있도록 LS ELECTRIC과 함께하겠습니다.",
     cta: { label: "EGO의 사업 방식 보기", path: "/business/supply" },
   },
   intro: {
-    title: "구호보다 매일의\u00A0업무로 증명하는 원칙",
-    body: "산업 현장의 제품 공급에는 정확한 정보, 일정 관리와 꾸준한 커뮤니케이션이 필요합니다. EGO는 고객에게 가능한 범위를 분명히 알리고, 확인된 제품과 진행 정보를 바탕으로 공급과 후속 대응을 이어가는 것을 가장 중요한 운영 원칙으로 삼습니다.",
+    title: "품질과 안전을 최우선 가치로",
+    body: "EGO는 품질과 안전을 최우선 가치로 삼아 전력 인프라의 혁신을 뒷받침합니다. 고객에게 가능한 범위를 분명히 알리고, 확인된 제품과 진행 정보를 바탕으로 공급과 후속 대응을 책임 있게 연결합니다.",
   },
   vision: {
     label: "비전",
-    statement: "제품 공급과 현장 지원을 꾸준히 연결해, 고객의 안정적인 운영에 기여하는 신뢰받는 공급·\u2060지원 회사",
-    desc: "EGO가 지향하는 성장은 취급 범위나 규모를 과장하는 데 있지 않습니다. 필요한 제품을 정확히 확인하고, 공급 과정과 제품 관련 후속 요청을 책임 있게 관리함으로써 고객이 다시 찾을 수 있는 거래 관계를 만드는 데 있습니다.",
+    statement: "스마트 에너지가 세상 모든 곳을 밝히도록",
+    desc: "EGO는 스마트 에너지 글로벌 리더 LS ELECTRIC의 대리점으로서 필요한 제품을 정확히 확인하고, 공급 과정과 납품 이후의 요청까지 책임 있게 관리하겠습니다.",
   },
   mission: {
     label: "미션",
@@ -184,27 +184,30 @@ export const aboutExecutives = {
     title: "확인된 사실과 책임\u00A0있는\u00A0대응을 경영의 기준으로 삼습니다",
     body: "EGO의 경영진은 고객에게 필요한 제품과 지원 범위를 정확히 안내하고, 견적·발주·납품·후속 요청의 진행을 꾸준히 관리하는 것을 중요하게 생각합니다. 인물별 소개는 확인된 직책과 업무 경험을 중심으로 제공합니다.",
   },
-  // 이름·사진·경력 미확정 — 카드 레이아웃은 유지하되 확정 후 게재 처리
   people: [
     {
       position: "대표이사",
-      initial: "CEO",
-      fields: [
-        { label: "이름", value: "확정 후 게재 예정" },
-        { label: "담당 영역", value: "확정 후 게재 예정" },
-        { label: "주요 경력", value: "확정 후 게재 예정" },
+      name: company.ceoName,
+      photo: { src: ceoPortrait, width: 660, height: 877 },
+      education: "동성고, 아주대 기계공학과",
+      career: [
+        { period: "현재", description: "㈜이지오 대표이사" },
+        { period: company.founded, description: "㈜이지오 창업" },
+        { period: "2021년 3월", description: "LS ELECTRIC㈜ 전력시스템 퇴사" },
+        { period: "2020년", description: "LS ELECTRIC㈜" },
+        { period: "2005년", description: "LS산전㈜" },
+        { period: "1995년", description: "LG산전㈜" },
+        { period: "1994년", description: "금성산전 전력시스템 PLANT 사업부 입사" },
       ],
-      note: "사진과 소개는 확정 후 게재됩니다.",
     },
     {
       position: "이사",
-      initial: "Director",
-      fields: [
-        { label: "이름", value: "확정 후 게재 예정" },
-        { label: "담당 영역", value: "확정 후 게재 예정" },
-        { label: "주요 경력", value: "확정 후 게재 예정" },
+      name: "김성민",
+      education: "명성여고, 아주대 국문과, 인천대 국어교육학 석사",
+      career: [
+        { period: "현재", description: "㈜이지오 이사" },
+        { period: "2022년 5월", description: "㈜이지오 입사" },
       ],
-      note: "사진과 소개는 확정 후 게재됩니다.",
     },
   ],
   jointMessage: {
@@ -222,45 +225,12 @@ export const aboutExecutives = {
  * 사업장 소개 (/about/workplace)
  * ────────────────────────────────────────────── */
 
+// 지도는 층과 호수를 제외한 건물 위치를 안내합니다.
+const workplaceQuery = encodeURIComponent("경기도 안양시 동안구 평촌대로 239 신안메트로칸");
+
 export const aboutWorkplace = {
-  hero: {
-    title: "EGO 사업장 안내",
-    sub: "방문 전 담당자와 일정 및 방문 목적을 확인해 주세요. 정확한 위치와 연락 방법을 안내드립니다.",
-    cta: { label: "제품·견적 문의", path: "/support/inquiry" },
-  },
-  basicInfo: {
-    title: "방문 및 연락 안내",
-    // 전 항목 미확정 — 값 창작 금지
-    rows: [
-      { label: "사업장명", value: "확정 후 게재 예정" },
-      { label: "주소", value: "확정 후 게재 예정" },
-      { label: "대표 연락처", value: "확정 후 게재 예정" },
-      { label: "이메일", value: "확정 후 게재 예정" },
-      { label: "운영시간", value: "확정 후 게재 예정" },
-      { label: "휴무·점심시간", value: "확정 후 게재 예정" },
-    ],
-    notice:
-      "업무 일정에 따라 담당자가 외부 현장에 있을 수 있습니다. 방문 상담, 제품 수령 또는 납품이 필요한 경우 방문 전에 담당자와 일정을 확인해 주세요.",
-  },
-  map: {
-    title: "위치 안내",
-    placeholder: "지도는 사업장 정보 확정 후 제공됩니다.",
-  },
-  beforeVisit: {
-    title: "방문 전에 확인해 주세요",
-    items: [
-      "방문 목적과 희망 시간을 담당자에게 알려주세요.",
-      "제품 수령 또는 납품 방문은 제품명, 수량과 차량 정보를 미리 확인해 주세요.",
-      "현장 또는 건물의 출입 절차가 있는 경우 담당자 안내를 따라주세요.",
-      "운영시간 외 방문이 필요한 경우 사전에 가능 여부를 확인해 주세요.",
-    ],
-  },
-  cta: {
-    title: "방문 또는 납품 일정은 미리 확인해 주세요",
-    body: "방문 목적과 희망 시간을 알려주시면 담당자 일정을 확인해 안내드립니다.",
-    // 대표번호 미확정 — 온라인 폼으로 수렴
-    note: "문의는 온라인 폼으로 접수해 주세요.",
-    primary: { label: "제품·견적 문의", path: "/support/inquiry" },
-    secondary: { label: "A/S 접수", path: "/support/as" },
-  },
+  title: "EGO 사업장 안내",
+  visitNote: "방문 상담, 제품 수령 또는 납품은 담당자와 일정을 미리 확인해 주세요.",
+  mapUrl: `https://www.google.com/maps/search/?api=1&query=${workplaceQuery}`,
+  mapEmbedUrl: `https://www.google.com/maps?q=${workplaceQuery}&output=embed&hl=ko`,
 };

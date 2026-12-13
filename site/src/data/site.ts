@@ -7,13 +7,16 @@
  *  - "공식 파트너/독점 공급사/전 사업장 총괄/공식 인증 서비스센터" 등 금지 표현 사용 불가.
  *  - GS칼텍스는 텍스트 표기("주요 고객: GS칼텍스")만 사용. 로고 사용 금지.
  *  - EGO를 제조사·공사/설치/시운전 수행사처럼 보이게 하는 문구 금지.
- *  - "Energe Goes On"은 회사가 제공한 공식 영문 의미 — "Energy"로 교정하지 않는다.
  */
 
 export const company = {
   name: "EGO",
   wordmark: "EGO",
-  englishMeaning: "Energe Goes On",
+  englishMeanings: ["Electric Goes On", "Energy Goes On", "Eco Goes On"],
+  meaning: "EGO는 친환경적인 에너지와 전기가 계속되어야 한다는 뜻을 담고 있습니다.",
+  ceoName: "김광술",
+  founded: "2021년 6월",
+  address: "경기도 안양시 동안구 평촌대로 239, 18층 1820호 (비산동 신안메트로칸)",
   // 핵심 포지셔닝 문장
   positioning:
     "EGO는 LS ELECTRIC 제품의 상담·견적·판매부터 발주·납품 관리, 현장 요청 대응과 제조사 연계 A/S까지 고객 접점을 담당하는 산업재 공급·지원 회사입니다.",
@@ -108,7 +111,6 @@ export const replyNotice =
 
 export const footer = {
   intro: company.footerIntro,
-  companyInfoPending: "회사 정보는 확정 후 게재됩니다.",
   demoNotice: "※ 데모 사이트 — 실제 전송/게시가 아닙니다.",
   copyright: "Copyright © EGO. All rights reserved.",
 } as const;
