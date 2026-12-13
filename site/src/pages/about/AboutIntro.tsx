@@ -14,8 +14,15 @@ export default function AboutIntro() {
         primary={d.hero.cta}
       />
 
-      {/* 1. 존재 이유 */}
-      <Section tone="paper">
+      {/* 1. EGO의 뜻 */}
+      <Section tone="paper" eyebrow="EGO의 뜻" heading={d.meaning.title} lead={d.meaning.lead}>
+        <div className="mt-10">
+          <CardGrid cards={d.meaning.cards} columns={3} />
+        </div>
+      </Section>
+
+      {/* 2. 존재 이유 */}
+      <Section tone="surface">
         <Reveal>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
@@ -37,8 +44,8 @@ export default function AboutIntro() {
         </Reveal>
       </Section>
 
-      {/* 2. 사업 구조 */}
-      <Section tone="surface" eyebrow="사업 구조" heading={d.structure.title}>
+      {/* 3. 사업 구조 */}
+      <Section tone="paper" eyebrow="사업 구조" heading={d.structure.title}>
         <div className="mt-10">
           <Reveal>
             <SubjectTable rows={d.structure.rows} />
@@ -48,13 +55,6 @@ export default function AboutIntro() {
               {d.structure.desc}
             </p>
           </Reveal>
-        </div>
-      </Section>
-
-      {/* 3. EGO의 뜻 */}
-      <Section tone="paper" eyebrow="EGO의 뜻" heading={d.meaning.title} lead={d.meaning.lead}>
-        <div className="mt-10">
-          <CardGrid cards={d.meaning.cards} columns={3} />
         </div>
       </Section>
 
