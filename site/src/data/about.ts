@@ -137,7 +137,8 @@ export const aboutVision = {
   },
   vision: {
     label: "비전",
-    statement: "스마트 에너지가 세상 모든 곳을 밝히도록",
+    statement:
+      "고객의 기대를 뛰어넘는 혁신으로 새로운 미래를 선도하고 스마트 에너지가 세상 모든 곳을 밝히도록 , 스마트 에너지 글로벌 리더 LS Electric의 파트너로서 함께 하겠습니다.",
     desc: "EGO는 스마트 에너지 글로벌 리더 LS ELECTRIC의 대리점으로서 필요한 제품을 정확히 확인하고, 공급 과정과 납품 이후의 요청까지 책임 있게 관리하겠습니다.",
   },
   mission: {
