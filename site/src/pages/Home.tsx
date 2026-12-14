@@ -4,12 +4,13 @@ import Container from "../components/Container";
 import Reveal from "../components/Reveal";
 import SectionHeader from "../components/SectionHeader";
 import CtaBanner from "../components/CtaBanner";
+import ProductCards from "../components/ProductCards";
+import { productCategoryCards, productsPath } from "../data/products";
 import { Checklist } from "../components/PageBlocks";
 import { RefineryDusk, RelayPanel, SwitchgearRoom } from "../components/scenes";
 import {
   bottomCta,
   businessCards,
-  customers,
   dealerRole,
   duties,
   hero,
@@ -145,7 +146,11 @@ export default function Home() {
                     {fact.label}
                   </dt>
                   <dd className="mt-2.5 text-[0.9375rem] leading-[1.6] font-semibold text-ink">
-                    {fact.value}
+                    {fact.path ? (
+                      <Link to={fact.path} className="text-brand hover:underline">
+                        {fact.value} <span aria-hidden="true">→</span>
+                      </Link>
+                    ) : fact.value}
                   </dd>
                 </div>
               ))}
@@ -319,38 +324,19 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── 6. 주요 고객 및 수행 경험 ── */}
+      {/* ── 6. 제품 소개 ── */}
       <section className="border-b border-line bg-paper py-16 lg:py-24">
         <Container>
-          <SectionHeader eyebrow="Customers" heading={customers.title} />
-          <Reveal>
-            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-              <div className="bg-navy p-7 lg:col-span-4 lg:p-8" style={{ borderRadius: "3px" }}>
-                <p className="text-[0.6875rem] font-semibold tracking-[0.16em] text-white/55 uppercase">
-                  주요 고객 및 대표 수행 경험
-                </p>
-                <p className="mt-5 text-[1.375rem] leading-snug font-bold text-white">
-                  {customers.customerLabel}
-                </p>
-                <Link
-                  to={customers.cta.path}
-                  className="mt-8 inline-flex items-center gap-2 border border-white/30 px-5 py-2.5 text-[0.8125rem] font-semibold text-white transition-colors duration-150 hover:bg-white hover:text-navy"
-                  style={{ borderRadius: "3px" }}
-                >
-                  {customers.cta.label}
-                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                    <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" />
-                  </svg>
-                </Link>
-              </div>
-              <div className="border border-line bg-paper p-7 lg:col-span-8 lg:p-8" style={{ borderRadius: "3px" }}>
-                <p className="text-[0.9375rem] leading-[1.85] text-ink/85">{customers.body}</p>
-                <p className="mt-5 border-t border-line pt-4 text-[0.8125rem] leading-[1.7] text-muted">
-                  {customers.scopeNote}
-                </p>
-              </div>
-            </div>
-          </Reveal>
+          <SectionHeader eyebrow="제품 소개" heading="Power Distribution" />
+          <div className="mt-10">
+            <ProductCards items={productCategoryCards} />
+          </div>
+          <Link
+            to={productsPath}
+            className="mt-8 inline-flex items-center gap-2 bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-dark"
+          >
+            전체 제품 소개 보기 <span aria-hidden="true">→</span>
+          </Link>
         </Container>
       </section>
 

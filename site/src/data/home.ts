@@ -1,6 +1,7 @@
 /** 홈페이지 콘텐츠 — EGO 콘텐츠 명세서 §6 및 클라이언트 수정 사항 반영 */
 
 import { company } from "./site";
+import { productsPath } from "./products";
 
 export const hero = {
   title: company.slogan,
@@ -19,7 +20,7 @@ export const heroFacts = [
   { label: "브랜드", value: company.name },
   { label: "EGO의 뜻", value: company.meaning },
   { label: "주요 사업", value: company.mainBusiness },
-  { label: "주요 고객", value: "GS칼텍스" },
+  { label: "제품 소개", value: "Power Distribution", path: productsPath },
 ];
 
 export const relation = {
@@ -94,15 +95,6 @@ export const dealerRole = {
   caution: "구체적인 취급 제품과 공급 가능 여부는 모델, 사양, 수량과 희망 일정을 확인한 뒤 안내드립니다.",
   cta: { label: "취급 제품 문의하기", path: "/support/inquiry" },
   visionLink: { label: "비전 및 경영철학 보기", path: "/about/vision" },
-};
-
-export const customers = {
-  title: "주요 고객 현장에서 쌓아\u00A0온 공급과 대응 경험",
-  body: "EGO는 GS칼텍스 현장에 공급되는 LS ELECTRIC 시스템 및 전기 제품 관련 업무를 담당해 온 경험이 있습니다. 고객 요청 접수와 견적 대응, 발주와 납기 관리, 제품 납품, 현장 요청, 장애 및 A/S 지원, 제조사와 고객 현장 사이의 커뮤니케이션을 수행합니다.",
-  scopeNote:
-    "프로젝트명, 사업장명과 세부 공급 내역은 고객사와의 계약 및 보안 기준에 따라 공개 가능한 범위에서 안내합니다.",
-  customerLabel: "주요 고객: GS칼텍스",
-  cta: { label: "주요 수행 경험 보기", path: "/customers" },
 };
 
 export const quickInquiry = {

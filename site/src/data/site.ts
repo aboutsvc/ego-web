@@ -74,7 +74,7 @@ export const navItems: NavItem[] = [
       { label: "기술지원 및 A/S", path: "/business/service" },
     ],
   },
-  { label: "주요 고객·수행실적", path: "/customers", base: "/customers" },
+  { label: "제품 소개", path: "/products", base: "/products" },
   {
     label: "고객지원",
     path: "/support/inquiry",
