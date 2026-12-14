@@ -12,6 +12,16 @@ export interface ProductLink {
   image?: ProductImage;
 }
 
+export interface ProductGroup extends ProductLink {
+  products: ProductLink[];
+}
+
+export interface ProductCollection {
+  title: string;
+  href: string;
+  groups: ProductGroup[];
+}
+
 export interface ProductFaq {
   id: number;
   question: string;
@@ -34,7 +44,6 @@ export interface ProductPage {
   image?: ProductImage;
   thumbnail?: ProductImage;
   parents: ProductLink[];
-  children: ProductLink[];
   related: ProductLink[];
   sections: ProductSection[];
   source: string;
@@ -42,7 +51,9 @@ export interface ProductPage {
 }
 
 export const productsPath = "/products";
-export const productCategoryCards: ProductLink[] = navigation.categories;
+export const productDivisions: { title: string; collections: ProductCollection[] }[] = navigation.divisions;
+export const productCollections = productDivisions.flatMap(({ collections }) => collections);
+export const productCategoryCards = productCollections.find(({ href }) => href === productsPath)?.groups ?? [];
 export const productPageTitles: Record<string, string> = navigation.titles;
 
 export function productAsset(source: string) {

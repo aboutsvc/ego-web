@@ -6,8 +6,9 @@ import ProductCards from "../../components/ProductCards";
 import { Section } from "../../components/PageBlocks";
 import {
   productAsset,
+  productCollections,
   productsPath,
-  type ProductLink,
+  type ProductGroup,
   type ProductPage,
   type ProductSection,
 } from "../../data/products";
@@ -21,11 +22,11 @@ function ProductHtml({ html }: { html: string }) {
   return <div className="product-html" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-function ProductGroups({ categories }: { categories: ProductLink[] }) {
+function ProductGroups({ categories }: { categories: ProductGroup[] }) {
   return (
     <div className="space-y-12">
       {categories.map((category) => {
-        const products = productPages.get(category.href)?.children ?? [];
+        const { products } = category;
         return (
           <article key={category.href}>
             <h3 className="mb-5 text-xl font-bold text-ink">
@@ -155,10 +156,12 @@ function Faq({ section, source }: { section: Extract<ProductSection, { kind: "fa
 
 function SectionContent({ page, section }: { page: ProductPage; section: ProductSection }) {
   switch (section.kind) {
-    case "products":
-      return page.path === productsPath
-        ? <ProductGroups categories={page.children} />
-        : <ProductCards items={page.children} />;
+    case "products": {
+      const collection = productCollections.find(({ href }) => href === page.path);
+      if (collection) return <ProductGroups categories={collection.groups} />;
+      const group = productCollections.flatMap(({ groups }) => groups).find(({ href }) => href === page.path);
+      return <ProductCards items={group?.products ?? []} />;
+    }
     case "related":
       return <ProductCards items={page.related} />;
     case "downloads":

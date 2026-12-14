@@ -1,13 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import lsElectricLogo from "../assets/ls-electric-logo.png";
 import Container from "./Container";
 import Logo from "./Logo";
+import { DesktopProductNavigation, MobileProductNavigation } from "./ProductNavigation";
+import { productsPath } from "../data/products";
 import { company, headerCta, headerSubCta, navItems, ui } from "../data/site";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -23,8 +26,15 @@ export default function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    document.body.style.overflow = "hidden";
     return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
       document.body.style.overflow = "";
     };
   }, [open]);
@@ -50,7 +60,7 @@ export default function Header() {
 
       {/* 메인 내비 */}
       <div
-        className={`border-b border-line bg-paper/95 backdrop-blur-sm transition-shadow duration-200 ${
+        className={`relative border-b border-line bg-paper/95 backdrop-blur-sm transition-shadow duration-200 ${
           scrolled ? "shadow-[0_1px_12px_rgba(14,27,51,0.08)]" : ""
         }`}
       >
@@ -77,7 +87,9 @@ export default function Header() {
 
             <nav className="hidden items-center gap-1 lg:flex" aria-label="주 메뉴">
               {navItems.map((item) =>
-                item.children ? (
+                item.path === productsPath ? (
+                  <DesktopProductNavigation key={item.base} item={item} pathname={pathname} active={isActive(item.base)} />
+                ) : item.children ? (
                   <div key={item.base} className="group relative">
                     <NavLink
                       to={item.path}
@@ -158,6 +170,7 @@ export default function Header() {
               </Link>
 
               <button
+                ref={mobileToggleRef}
                 type="button"
                 onClick={() => setOpen((v) => !v)}
                 aria-expanded={open}
@@ -192,15 +205,29 @@ export default function Header() {
       {/* 모바일 드로어 */}
       <div
         id="mobile-menu"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            setOpen(false);
+            mobileToggleRef.current?.focus();
+          }
+        }}
         className={`overflow-hidden border-b border-line bg-paper lg:hidden ${
           open ? "max-h-[80vh] overflow-y-auto" : "max-h-0 border-b-0"
         }`}
         style={{ transition: "max-height 0.28s ease" }}
       >
-        <Container>
+        {open && <Container>
           <nav className="flex flex-col py-2" aria-label="모바일 메뉴">
             {navItems.map((item) =>
-              item.children ? (
+              item.path === productsPath ? (
+                <MobileProductNavigation
+                  key={item.base}
+                  label={item.label}
+                  pathname={pathname}
+                  active={isActive(item.base)}
+                  onNavigate={() => setOpen(false)}
+                />
+              ) : item.children ? (
                 <div key={item.base} className="border-b border-line py-3.5 last:border-b-0">
                   <p className="text-[0.75rem] font-semibold tracking-[0.1em] text-brand">
                     {item.label}
@@ -257,7 +284,7 @@ export default function Header() {
               </Link>
             </div>
           </nav>
-        </Container>
+        </Container>}
       </div>
     </header>
   );

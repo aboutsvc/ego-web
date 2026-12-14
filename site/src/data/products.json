@@ -10,61 +10,6 @@
       "alt": ""
     },
     "parents": [],
-    "children": [
-      {
-        "title": "MV SWGR",
-        "href": "/products/mv-swgr",
-        "subtitle": "고압배전반",
-        "image": {
-          "src": "product-media/aaa010001_th-b9658e6a7.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "LV SWGR & MCC",
-        "href": "/products/lv-swgr-mcc",
-        "subtitle": "저압배전반 & 모터제어반",
-        "image": {
-          "src": "product-media/lv-swgr_th-3a98a3dc4.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "Busway System",
-        "href": "/products/busway-system",
-        "image": {
-          "src": "product-media/susol_busway-0-4-7d89a9f2a.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "Transformer",
-        "href": "/products/transformer",
-        "subtitle": "배전변압기",
-        "image": {
-          "src": "product-media/aaa010004_th-f6495c57b.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "FCL",
-        "href": "/products/fcl",
-        "subtitle": "전류제한기",
-        "image": {
-          "src": "product-media/aaa010005_th-b8d05c44d.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "APS",
-        "href": "/products/aps",
-        "subtitle": "Arc Protection System",
-        "image": {
-          "src": "product-media/aaa010006_th-5597f8fcb.png",
-          "alt": ""
-        }
-      }
-    ],
     "related": [],
     "sections": [
       {
@@ -515,69 +460,6 @@
         "href": "/products"
       }
     ],
-    "children": [
-      {
-        "title": "MCSG",
-        "href": "/products/mv-swgr/mcsg",
-        "subtitle": "고압 폐쇄배전반",
-        "image": {
-          "src": "product-media/aaa010001_th-1-7771636d2.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "특고압 일반배전반",
-        "href": "/products/mv-swgr/extra-high-voltage-switchgear",
-        "image": {
-          "src": "product-media/_-25f097751.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "고압 일반배전반",
-        "href": "/products/mv-swgr/high-voltage-switchgear",
-        "image": {
-          "src": "product-media/p01100_t-1-d56ae4d68.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "C-GIS",
-        "href": "/products/mv-swgr/c-gis",
-        "subtitle": "큐비클 가스절연개폐장치",
-        "image": {
-          "src": "product-media/p02201_th-0-f5d91ed62.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "DAIS",
-        "href": "/products/mv-swgr/dais",
-        "subtitle": "친환경 가스절연개폐장치",
-        "image": {
-          "src": "product-media/p02202_th-0-85b48f568.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "고압가스 부하개폐기 (RMU)",
-        "href": "/products/mv-swgr/rmu",
-        "subtitle": "SF₆ Gas Insulated Ring Main Unit",
-        "image": {
-          "src": "product-media/aaa015005_th-3-18c01a75c.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "C-AIS",
-        "href": "/products/mv-swgr/c-ais",
-        "subtitle": "Compact 고압배전반",
-        "image": {
-          "src": "product-media/p02203_th-bded4c8c2.png",
-          "alt": ""
-        }
-      }
-    ],
     "related": [
       {
         "title": "진공차단기 (VCB)",
@@ -686,7 +568,6 @@
         "href": "/products/mv-swgr"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -731,7 +612,6 @@
         "href": "/products/mv-swgr"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -790,7 +670,6 @@
         "href": "/products/mv-swgr"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -835,7 +714,6 @@
         "href": "/products/mv-swgr"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -880,7 +758,6 @@
         "href": "/products/mv-swgr"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -926,7 +803,6 @@
         "href": "/products/mv-swgr"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -972,7 +848,6 @@
         "href": "/products/mv-swgr"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -1007,62 +882,6 @@
       {
         "title": "Power Distribution",
         "href": "/products"
-      }
-    ],
-    "children": [
-      {
-        "title": "Susol LV SWGR",
-        "href": "/products/lv-swgr-mcc/susol-lv-swgr",
-        "subtitle": "Susol 저압배전반",
-        "image": {
-          "src": "product-media/lv-swgr_th-0-425b96de8.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "Solution 2000",
-        "href": "/products/lv-swgr-mcc/solution-2000",
-        "subtitle": "모터 제어반",
-        "image": {
-          "src": "product-media/solution2000_th-1-98c6bbc63.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "GCC H/V/N",
-        "href": "/products/lv-swgr-mcc/gcc-h-v-n",
-        "subtitle": "모터 제어반",
-        "image": {
-          "src": "product-media/p01104_th-070b07d64.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "Smart MCC",
-        "href": "/products/lv-swgr-mcc/smart-mcc",
-        "subtitle": "Smart 모터제어반",
-        "image": {
-          "src": "product-media/smart_mcc_-ea016fed2.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "MDB",
-        "href": "/products/lv-swgr-mcc/mdb",
-        "subtitle": "Modular Main Distribution Board",
-        "image": {
-          "src": "product-media/mdb-5-47748e88f.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "Power Center",
-        "href": "/products/lv-swgr-mcc/power-center",
-        "subtitle": "저압 파워센터",
-        "image": {
-          "src": "product-media/p01102_th_new-3-0ec95170e.png",
-          "alt": ""
-        }
       }
     ],
     "related": [
@@ -1173,7 +992,6 @@
         "href": "/products/lv-swgr-mcc"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -1219,7 +1037,6 @@
         "href": "/products/lv-swgr-mcc"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -1278,7 +1095,6 @@
         "href": "/products/lv-swgr-mcc"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -1324,7 +1140,6 @@
         "href": "/products/lv-swgr-mcc"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -1369,7 +1184,6 @@
         "href": "/products/lv-swgr-mcc"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -1419,7 +1233,6 @@
         "href": "/products/lv-swgr-mcc"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -1470,41 +1283,6 @@
         "href": "/products"
       }
     ],
-    "children": [
-      {
-        "title": "Susol Busway",
-        "href": "/products/busway-system/susol-busway",
-        "image": {
-          "src": "product-media/p01105_t-53e1a735d.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "GH-P Type Busway",
-        "href": "/products/busway-system/gh-p-type-busway",
-        "image": {
-          "src": "product-media/gh-p-type-busway2-0-2-21a60f9e4.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "Susol Mini Busway",
-        "href": "/products/busway-system/susol-mini-busway",
-        "image": {
-          "src": "product-media/p01910_th-4cb6e085a.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "NSPB",
-        "href": "/products/busway-system/nspb",
-        "subtitle": "상비분리모선",
-        "image": {
-          "src": "product-media/p01911_th-7a91918cd.png",
-          "alt": ""
-        }
-      }
-    ],
     "related": [],
     "sections": [
       {
@@ -1543,7 +1321,6 @@
         "href": "/products/busway-system"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -1588,7 +1365,6 @@
         "href": "/products/busway-system"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -1633,7 +1409,6 @@
         "href": "/products/busway-system"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -1678,7 +1453,6 @@
         "href": "/products/busway-system"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -1713,26 +1487,6 @@
       {
         "title": "Power Distribution",
         "href": "/products"
-      }
-    ],
-    "children": [
-      {
-        "title": "Cast Resin Transformer",
-        "href": "/products/transformer/cast-resin-transformer",
-        "subtitle": "배전몰드변압기",
-        "image": {
-          "src": "product-media/p01110_t-327e42d9e.png",
-          "alt": ""
-        }
-      },
-      {
-        "title": "Oil-immersed Transformer",
-        "href": "/products/transformer/oil-immersed-transformer",
-        "subtitle": "배전유입변압기",
-        "image": {
-          "src": "product-media/oil-immersedtrans_th-e6d120c55.png",
-          "alt": ""
-        }
       }
     ],
     "related": [],
@@ -1941,7 +1695,6 @@
         "href": "/products/transformer"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -2145,7 +1898,6 @@
         "href": "/products/transformer"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -2187,7 +1939,6 @@
         "href": "/products"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
@@ -2224,7 +1975,6 @@
         "href": "/products"
       }
     ],
-    "children": [],
     "related": [],
     "sections": [
       {
