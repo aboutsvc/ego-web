@@ -225,7 +225,7 @@ export function MobileProductNavigation({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
-        className={`flex w-full items-center justify-between py-3.5 text-left text-[0.9375rem] ${active ? "font-semibold text-brand" : "text-ink"}`}
+        className="flex w-full items-center justify-between py-3.5 text-left text-[0.75rem] font-semibold tracking-[0.1em] text-brand"
       >
         {label} <Chevron expanded={open} />
       </button>
