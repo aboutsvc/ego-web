@@ -1,6 +1,6 @@
 [
   {
-    "path": "/products",
+    "path": "/products/power-distribution",
     "label": "Power Distribution",
     "title": "Beyond X™ Power Distribution",
     "subtitle": "",
@@ -457,13 +457,13 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       }
     ],
     "related": [
       {
         "title": "진공차단기 (VCB)",
-        "href": "https://www.ls-electric.com/ko/product/category/AAA015",
+        "href": "/products/medium-voltage",
         "image": {
           "src": "product-media/aaa015001_th-8f09d2a50.png",
           "alt": ""
@@ -471,7 +471,7 @@
       },
       {
         "title": "진공 인터럽터 (VI)",
-        "href": "https://www.ls-electric.com/ko/product/category/AAA015",
+        "href": "/products/medium-voltage",
         "image": {
           "src": "product-media/aaa015003_th-0130da495.png",
           "alt": ""
@@ -487,7 +487,7 @@
       },
       {
         "title": "배선용차단기 (MCCB)",
-        "href": "https://www.ls-electric.com/ko/product/category/AAA014",
+        "href": "/products/low-voltage",
         "image": {
           "src": "product-media/aaa014002_th-0-d398a4b47.png",
           "alt": ""
@@ -561,7 +561,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "MV SWGR",
@@ -605,7 +605,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "MV SWGR",
@@ -663,7 +663,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "MV SWGR",
@@ -707,7 +707,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "MV SWGR",
@@ -751,7 +751,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "MV SWGR",
@@ -796,7 +796,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "MV SWGR",
@@ -841,7 +841,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "MV SWGR",
@@ -881,13 +881,13 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       }
     ],
     "related": [
       {
         "title": "배선용차단기 (MCCB)",
-        "href": "https://www.ls-electric.com/ko/product/category/AAA014",
+        "href": "/products/low-voltage",
         "image": {
           "src": "product-media/aaa014002_th-0-d398a4b47.png",
           "alt": ""
@@ -911,7 +911,7 @@
       },
       {
         "title": "기중차단기 (ACB)",
-        "href": "https://www.ls-electric.com/ko/product/category/AAA014",
+        "href": "/products/low-voltage",
         "image": {
           "src": "product-media/kr_aaa014001_th-0-7304ced9b.png",
           "alt": ""
@@ -985,7 +985,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "LV SWGR & MCC",
@@ -1030,7 +1030,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "LV SWGR & MCC",
@@ -1088,7 +1088,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "LV SWGR & MCC",
@@ -1133,7 +1133,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "LV SWGR & MCC",
@@ -1177,7 +1177,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "LV SWGR & MCC",
@@ -1226,7 +1226,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "LV SWGR & MCC",
@@ -1280,7 +1280,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       }
     ],
     "related": [],
@@ -1314,7 +1314,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "Busway System",
@@ -1358,7 +1358,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "Busway System",
@@ -1402,7 +1402,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "Busway System",
@@ -1446,7 +1446,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "Busway System",
@@ -1486,7 +1486,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       }
     ],
     "related": [],
@@ -1688,7 +1688,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "Transformer",
@@ -1891,7 +1891,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       },
       {
         "title": "Transformer",
@@ -1936,7 +1936,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       }
     ],
     "related": [],
@@ -1972,7 +1972,7 @@
     "parents": [
       {
         "title": "Power Distribution",
-        "href": "/products"
+        "href": "/products/power-distribution"
       }
     ],
     "related": [],

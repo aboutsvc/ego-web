@@ -1,20 +1,39 @@
-import { useState } from "react";
+import { lazy, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import Container from "../../components/Container";
 import PageHero from "../../components/PageHero";
 import ProductCards from "../../components/ProductCards";
 import { Section } from "../../components/PageBlocks";
 import {
+  powerDistributionPath,
   productAsset,
   productCollections,
+  productDivisions,
   productsPath,
   type ProductGroup,
   type ProductPage,
   type ProductSection,
 } from "../../data/products";
-import entries from "../../data/products.json";
 
-const productPages = new Map((entries as ProductPage[]).map((page) => [page.path, page]));
+function loadCatalog(load: () => Promise<{ default: unknown }>) {
+  return lazy(async () => {
+    const { default: entries } = await load();
+    const pages = new Map((entries as ProductPage[]).map((page) => [page.path, page]));
+
+    return {
+      default: function CatalogPage({ path }: { path: string }) {
+        const page = pages.get(path);
+        return page ? <ProductDetails page={page} /> : <Navigate to={productsPath} replace />;
+      },
+    };
+  });
+}
+
+const catalogViews: Record<string, ReturnType<typeof loadCatalog>> = {
+  [powerDistributionPath]: loadCatalog(() => import("../../data/products.json")),
+  "/products/low-voltage": loadCatalog(() => import("../../data/products-low-voltage.json")),
+  "/products/medium-voltage": loadCatalog(() => import("../../data/products-medium-voltage.json")),
+};
 const faqPageSize = 6;
 
 // 제품 본문은 원문에서 표, 목록, 이미지 등 허용된 HTML만 추출한 정적 데이터다.
@@ -183,8 +202,30 @@ function SectionContent({ page, section }: { page: ProductPage; section: Product
 
 export default function Products() {
   const { pathname } = useLocation();
-  const page = productPages.get(pathname.replace(/\/$/, ""));
-  if (!page) return <Navigate to={productsPath} replace />;
+  const path = pathname.replace(/\/$/, "");
+
+  if (path === productsPath) {
+    const collections = productDivisions.flatMap((division) =>
+      division.collections.map((collection) => ({ ...collection, subtitle: division.title })),
+    );
+    return (
+      <>
+        <PageHero eyebrow="LS ELECTRIC" title="제품 소개" />
+        <Section>
+          <ProductCards items={collections} heading="h2" />
+        </Section>
+      </>
+    );
+  }
+
+  const collection = productCollections.find(({ href, groups }) =>
+    href === path || groups.some((group) => group.href === path || group.products.some((product) => product.href === path)),
+  );
+  const Catalog = collection && catalogViews[collection.href];
+  return Catalog ? <Catalog path={path} /> : <Navigate to={productsPath} replace />;
+}
+
+function ProductDetails({ page }: { page: ProductPage }) {
   const heroImage = page.image ?? page.thumbnail;
 
   return (
@@ -202,30 +243,35 @@ export default function Products() {
           </div>
         )}
       >
-        {(page.intro || page.subtitle) && (
+        {(page.intro || page.subtitle || page.status) && (
           <div className="mt-5 max-w-2xl text-white/80">
+            {page.status && (
+              <p className="mb-2 text-sm font-semibold text-white">{page.status === "new" ? "신제품" : "단종"}</p>
+            )}
             {page.subtitle && <p className="text-lg font-semibold text-white">{page.subtitle}</p>}
             {page.intro && <div className="mt-3"><ProductHtml html={page.intro} /></div>}
           </div>
         )}
       </PageHero>
 
-      {(page.parents.length > 0 || page.sections.filter((section) => section.title).length > 1) && (
-        <div className="border-b border-line bg-paper">
-          <Container className="py-4">
-            {page.parents.length > 0 && (
-              <nav aria-label="제품 분류" className="mb-3">
-                <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
-                  {page.parents.map((parent) => (
-                    <li key={parent.href} className="flex items-center gap-2">
-                      <Link to={parent.href} className="text-brand hover:underline">{parent.title}</Link>
-                      <span aria-hidden="true">/</span>
-                    </li>
-                  ))}
-                  <li aria-current="page">{page.label}</li>
-                </ol>
-              </nav>
-            )}
+      <div className="border-b border-line bg-paper">
+        <Container className="py-4">
+          <nav aria-label="제품 분류" className="mb-3">
+            <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
+              <li className="flex items-center gap-2">
+                <Link to={productsPath} className="text-brand hover:underline">제품 소개</Link>
+                <span aria-hidden="true">/</span>
+              </li>
+              {page.parents.map((parent) => (
+                <li key={parent.href} className="flex items-center gap-2">
+                  <Link to={parent.href} className="text-brand hover:underline">{parent.title}</Link>
+                  <span aria-hidden="true">/</span>
+                </li>
+              ))}
+              <li aria-current="page">{page.label}</li>
+            </ol>
+          </nav>
+          {page.sections.some((section) => section.title) && (
             <nav aria-label="이 페이지의 내용" className="flex flex-wrap gap-x-5 gap-y-2">
               {page.sections.map((section, index) => section.title && (
                 <button
@@ -242,9 +288,9 @@ export default function Products() {
                 </button>
               ))}
             </nav>
-          </Container>
-        </div>
-      )}
+          )}
+        </Container>
+      </div>
 
       {page.sections.map((section, index) => (
         <Section key={index} id={`product-section-${index}`} heading={section.title} tone={index % 2 ? "surface" : "paper"}>

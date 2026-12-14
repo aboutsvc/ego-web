@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { productCollections, productDivisions, type ProductCollection, type ProductGroup } from "../data/products";
+import { productCollections, productDivisions, productsPath, type ProductCollection, type ProductGroup } from "../data/products";
 import type { NavItem } from "../data/site";
 import Container from "./Container";
 
@@ -313,6 +313,9 @@ export function MobileProductNavigation({
       <div id={panelId} hidden={!open} className="mb-3 bg-surface px-3 pt-1">
         {productCollections.length > 1 && (
           <div className="border-b border-line py-2">
+            <NavLink to={productsPath} end onClick={onNavigate} className="block py-2 text-sm font-semibold text-brand hover:underline">
+              전체 제품 보기 <span aria-hidden="true">→</span>
+            </NavLink>
             {productDivisions.map((division) => (
               <div key={division.title} className="py-1">
                 <p className="text-xs font-semibold text-muted">{division.title}</p>

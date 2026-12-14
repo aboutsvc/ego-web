@@ -1,7 +1,7 @@
 /** 홈페이지 콘텐츠 — EGO 콘텐츠 명세서 §6 및 클라이언트 수정 사항 반영 */
 
 import { company } from "./site";
-import { productsPath } from "./products";
+import { powerDistributionPath } from "./products";
 
 export const hero = {
   title: company.slogan,
@@ -20,7 +20,7 @@ export const heroFacts = [
   { label: "브랜드", value: company.name },
   { label: "EGO의 뜻", value: company.meaning },
   { label: "주요 사업", value: company.mainBusiness },
-  { label: "제품 소개", value: "Power Distribution", path: productsPath },
+  { label: "제품 소개", value: "Power Distribution", path: powerDistributionPath },
 ];
 
 export const relation = {

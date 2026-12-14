@@ -10,15 +10,14 @@ export interface ProductLink {
   href: string;
   subtitle?: string;
   image?: ProductImage;
+  status?: "new" | "close";
 }
 
 export interface ProductGroup extends ProductLink {
   products: ProductLink[];
 }
 
-export interface ProductCollection {
-  title: string;
-  href: string;
+export interface ProductCollection extends ProductLink {
   groups: ProductGroup[];
 }
 
@@ -43,6 +42,7 @@ export interface ProductPage {
   intro?: string;
   image?: ProductImage;
   thumbnail?: ProductImage;
+  status?: ProductLink["status"];
   parents: ProductLink[];
   related: ProductLink[];
   sections: ProductSection[];
@@ -51,9 +51,10 @@ export interface ProductPage {
 }
 
 export const productsPath = "/products";
-export const productDivisions: { title: string; collections: ProductCollection[] }[] = navigation.divisions;
+export const powerDistributionPath = "/products/power-distribution";
+export const productDivisions = navigation.divisions as { title: string; collections: ProductCollection[] }[];
 export const productCollections = productDivisions.flatMap(({ collections }) => collections);
-export const productCategoryCards = productCollections.find(({ href }) => href === productsPath)?.groups ?? [];
+export const productCategoryCards = productCollections.find(({ href }) => href === powerDistributionPath)?.groups ?? [];
 export const productPageTitles: Record<string, string> = navigation.titles;
 
 export function productAsset(source: string) {
