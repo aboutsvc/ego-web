@@ -125,7 +125,6 @@ export const ui = {
   skipToContent: "본문으로 건너뛰기",
   openMenu: "메뉴 열기",
   closeMenu: "메뉴 닫기",
-  demoBadge: "데모",
   requiredMark: "필수",
   selectPlaceholder: "선택해 주세요",
   demoFormNote: "※ 데모 사이트 — 실제 전송/게시가 아닙니다.",
