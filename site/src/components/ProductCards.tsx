@@ -1,7 +1,13 @@
 import { Link } from "react-router-dom";
 import { productAsset, type ProductLink } from "../data/products";
 
-export default function ProductCards({ items }: { items: ProductLink[] }) {
+export default function ProductCards({
+  items,
+  heading: Heading = "h3",
+}: {
+  items: ProductLink[];
+  heading?: "h3" | "h4";
+}) {
   const cardClass = "group flex h-full flex-col overflow-hidden border border-line bg-paper transition-colors hover:border-brand";
   return (
     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -20,7 +26,7 @@ export default function ProductCards({ items }: { items: ProductLink[] }) {
             )}
             <div className="flex flex-1 items-center justify-between gap-4 p-5">
               <div>
-                <h3 className="text-base font-bold text-ink group-hover:text-brand">{title}</h3>
+                <Heading className="text-base font-bold text-ink group-hover:text-brand">{title}</Heading>
                 {subtitle && <p className="mt-1.5 text-sm text-muted">{subtitle}</p>}
               </div>
               <span className="shrink-0 text-brand" aria-hidden="true">

@@ -7,16 +7,38 @@ import { Section } from "../../components/PageBlocks";
 import {
   productAsset,
   productsPath,
+  type ProductLink,
   type ProductPage,
   type ProductSection,
 } from "../../data/products";
 import entries from "../../data/products.json";
 
 const productPages = new Map((entries as ProductPage[]).map((page) => [page.path, page]));
+const faqPageSize = 6;
 
 // 제품 본문은 원문에서 표, 목록, 이미지 등 허용된 HTML만 추출한 정적 데이터다.
 function ProductHtml({ html }: { html: string }) {
   return <div className="product-html" dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
+function ProductGroups({ categories }: { categories: ProductLink[] }) {
+  return (
+    <div className="space-y-12">
+      {categories.map((category) => {
+        const products = productPages.get(category.href)?.children ?? [];
+        return (
+          <article key={category.href}>
+            <h3 className="mb-5 text-xl font-bold text-ink">
+              <Link to={category.href} className="inline-flex items-center gap-2 hover:text-brand hover:underline">
+                {category.title} <span aria-hidden="true" className="text-brand">→</span>
+              </Link>
+            </h3>
+            <ProductCards items={products.length ? products : [category]} heading="h4" />
+          </article>
+        );
+      })}
+    </div>
+  );
 }
 
 function DownloadCard({ page }: { page: ProductPage }) {
@@ -44,27 +66,53 @@ function DownloadCard({ page }: { page: ProductPage }) {
 
 function Faq({ section, source }: { section: Extract<ProductSection, { kind: "faq" }>; source: string }) {
   const [query, setQuery] = useState("");
+  const [selectedProduct, setSelectedProduct] = useState("");
+  const [page, setPage] = useState(1);
   const keyword = query.trim().toLowerCase();
+  const products = [...new Set(section.items.flatMap(({ product }) => product ? [product] : []))];
   const items = section.items.filter(({ question, answer, product }) =>
+    (!selectedProduct || product === selectedProduct) &&
     `${question} ${answer} ${product ?? ""}`.toLowerCase().includes(keyword),
   );
+  const pageCount = Math.ceil(items.length / faqPageSize);
+  const first = (page - 1) * faqPageSize;
+  const pageItems = items.slice(first, first + faqPageSize);
 
   return (
     <div>
-      {section.items.length > 6 && (
-        <label className="mb-5 block max-w-md text-sm font-semibold text-ink">
+      <div className="mb-5 grid max-w-2xl gap-4 sm:grid-cols-2">
+        {products.length > 1 && (
+          <label className="block text-sm font-semibold text-ink">
+            제품 선택
+            <select
+              value={selectedProduct}
+              onChange={(event) => {
+                setSelectedProduct(event.target.value);
+                setPage(1);
+              }}
+              className="mt-2 block w-full border border-line-strong bg-paper px-4 py-2.5 font-normal"
+            >
+              <option value="">전체 제품</option>
+              {products.map((product) => <option key={product}>{product}</option>)}
+            </select>
+          </label>
+        )}
+        <label className="block text-sm font-semibold text-ink">
           FAQ 검색
           <input
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setPage(1);
+            }}
             className="mt-2 block w-full border border-line-strong bg-paper px-4 py-2.5 font-normal"
           />
         </label>
-      )}
-      {items.length > 0 ? (
+      </div>
+      {pageItems.length > 0 ? (
         <div className="divide-y divide-line border border-line bg-paper">
-          {items.map(({ id, question, answer, type, product }) => (
+          {pageItems.map(({ id, question, answer, type, product }) => (
             <details key={id} className="p-5 open:bg-surface">
               <summary className="cursor-pointer font-semibold text-ink">
                 {(type || product) && <span className="mr-2 text-xs font-medium text-muted">{[type, product].filter(Boolean).join(" · ")}</span>}
@@ -76,6 +124,22 @@ function Faq({ section, source }: { section: Extract<ProductSection, { kind: "fa
         </div>
       ) : (
         <p role="status" className="py-4 text-sm text-muted">검색 결과가 없습니다.</p>
+      )}
+      {pageCount > 1 && (
+        <nav aria-label="FAQ 페이지" className="mt-5 flex flex-wrap gap-2">
+          {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => (
+            <button
+              key={number}
+              type="button"
+              aria-label={`${number}페이지`}
+              aria-current={number === page ? "page" : undefined}
+              onClick={() => setPage(number)}
+              className="min-w-9 border border-line-strong bg-paper px-2 py-1.5 text-sm text-ink hover:border-brand aria-[current=page]:border-brand aria-[current=page]:bg-brand aria-[current=page]:text-white"
+            >
+              {number}
+            </button>
+          ))}
+        </nav>
       )}
       <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-brand">
         <Link to="/support/inquiry" className="underline underline-offset-4">문의하기</Link>
@@ -92,7 +156,9 @@ function Faq({ section, source }: { section: Extract<ProductSection, { kind: "fa
 function SectionContent({ page, section }: { page: ProductPage; section: ProductSection }) {
   switch (section.kind) {
     case "products":
-      return <ProductCards items={page.children} />;
+      return page.path === productsPath
+        ? <ProductGroups categories={page.children} />
+        : <ProductCards items={page.children} />;
     case "related":
       return <ProductCards items={page.related} />;
     case "downloads":
@@ -103,8 +169,8 @@ function SectionContent({ page, section }: { page: ProductPage; section: Product
       if (section.mobileHtml) {
         return (
           <>
-            <div className="md:hidden"><ProductHtml html={section.mobileHtml} /></div>
-            <div className="hidden md:block"><ProductHtml html={section.html} /></div>
+            <div className="min-[1025px]:hidden"><ProductHtml html={section.mobileHtml} /></div>
+            <div className="hidden min-[1025px]:block"><ProductHtml html={section.html} /></div>
           </>
         );
       }
@@ -116,25 +182,27 @@ export default function Products() {
   const { pathname } = useLocation();
   const page = productPages.get(pathname.replace(/\/$/, ""));
   if (!page) return <Navigate to={productsPath} replace />;
+  const heroImage = page.image ?? page.thumbnail;
 
   return (
     <>
-      <PageHero eyebrow="제품 소개" title={page.title}>
-        {(page.intro || page.subtitle || page.image) && (
-          <div className={`mt-5 grid items-start gap-6 ${page.image ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" : ""}`}>
-            <div className="max-w-2xl text-white/80">
-              {page.subtitle && <p className="text-lg font-semibold text-white">{page.subtitle}</p>}
-              {page.intro && <div className="mt-3"><ProductHtml html={page.intro} /></div>}
-            </div>
-            {page.image && (
-              <div className="flex max-w-sm justify-center bg-paper p-4 lg:justify-self-end">
-                <img
-                  src={productAsset(page.image.src)}
-                  alt={page.image.alt}
-                  className="max-h-56 w-full object-contain"
-                />
-              </div>
-            )}
+      <PageHero
+        eyebrow="제품 소개"
+        title={page.title}
+        visual={heroImage && (
+          <div className="flex max-w-sm justify-center bg-paper p-4 lg:justify-self-end">
+            <img
+              src={productAsset(heroImage.src)}
+              alt={heroImage.alt}
+              className="max-h-56 w-full object-contain"
+            />
+          </div>
+        )}
+      >
+        {(page.intro || page.subtitle) && (
+          <div className="mt-5 max-w-2xl text-white/80">
+            {page.subtitle && <p className="text-lg font-semibold text-white">{page.subtitle}</p>}
+            {page.intro && <div className="mt-3"><ProductHtml html={page.intro} /></div>}
           </div>
         )}
       </PageHero>
