@@ -77,7 +77,7 @@ export default function ProductSectionNavigation({ items }: { items: SectionLink
     <nav
       ref={navigationRef}
       aria-label="이 페이지의 내용"
-      className="product-section-navigation sticky z-30 border-b border-white/15 bg-navy text-white"
+      className="product-section-navigation sticky z-30 border-b border-line bg-surface"
     >
       <Container>
         <div ref={railRef} className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -87,7 +87,7 @@ export default function ProductSectionNavigation({ items }: { items: SectionLink
               type="button"
               aria-controls={id}
               aria-current={activeId === id ? "location" : undefined}
-              className="h-12 shrink-0 border-b-[3px] border-transparent px-4 text-sm font-medium whitespace-nowrap text-white/75 hover:bg-white/10 hover:text-white focus-visible:outline-white focus-visible:-outline-offset-4 aria-[current=location]:border-brand-tint aria-[current=location]:font-bold aria-[current=location]:text-white lg:h-14 lg:px-6 lg:text-base"
+              className="h-12 shrink-0 border-b-[3px] border-transparent px-4 text-sm font-medium whitespace-nowrap text-muted hover:bg-paper hover:text-brand focus-visible:-outline-offset-4 aria-[current=location]:border-brand aria-[current=location]:bg-paper aria-[current=location]:font-bold aria-[current=location]:text-brand lg:h-14 lg:px-6 lg:text-base"
               onClick={() => {
                 const target = document.getElementById(id);
                 target?.focus({ preventScroll: true });
