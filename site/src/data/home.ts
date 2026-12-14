@@ -107,15 +107,15 @@ export const quickInquiry = {
     },
     {
       title: "사용 중인 제품에 문제가 있나요?",
-      body: "제품명, 모델명, 시리얼번호, 장애 증상과 발생 시점 등 A/S 안내에 필요한 정보를 확인할 수 있습니다.",
+      body: "LS ELECTRIC 국내 전력기기·전력시스템 서비스센터의 연락처를 확인할 수 있습니다.",
       cta: { label: "A/S 접수", path: "/support/as" },
     },
   ],
 };
 
 export const bottomCta = {
-  title: "제품·견적 문의와 A/S 양식 안내",
+  title: "제품·견적 문의와 A/S 안내",
   primary: { label: "제품·견적 문의 양식", path: "/support/inquiry" },
-  secondary: { label: "A/S 접수 양식", path: "/support/as" },
-  contactNote: "현재 온라인 양식은 데모이며 입력한 내용은 전송되지 않습니다.",
+  secondary: { label: "A/S 접수", path: "/support/as" },
+  contactNote: "제품·견적 문의 양식은 데모이며 입력한 내용은 전송되지 않습니다.",
 };
