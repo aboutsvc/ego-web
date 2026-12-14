@@ -6,9 +6,9 @@ import { Section } from "../../components/PageBlocks";
 import { supportAs as d } from "../../data/support";
 
 const tableClass = "w-full min-w-[720px] border-collapse bg-paper text-left text-[0.875rem] leading-[1.65] text-ink";
-const headerClass = "border-b border-line-strong bg-surface px-4 py-3 font-semibold whitespace-nowrap";
-const cellClass = "border-b border-line px-4 py-3.5 align-top whitespace-pre-line";
-const compactCellClass = "border-b border-line px-4 py-3.5 align-top whitespace-pre";
+const headerClass = "bg-navy px-4 py-3 font-semibold whitespace-nowrap text-white";
+const cellClass = "px-4 py-3.5 align-top whitespace-pre-line";
+const compactCellClass = "px-4 py-3.5 align-top whitespace-pre";
 
 function TableScroll({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -20,7 +20,7 @@ function TableScroll({ label, children }: { label: string; children: ReactNode }
         role="region"
         aria-label={label}
         tabIndex={0}
-        className="overflow-x-auto border-x border-t border-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="overflow-x-auto border border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         {children}
       </div>
@@ -72,7 +72,7 @@ export default function SupportAs() {
                 <th scope="col" className={headerClass}>약도</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-line">
               {d.devices.map(({ region, city, address, contact, coordinates }) => (
                 <tr key={city}>
                   <td className={compactCellClass}>{region}</td>
