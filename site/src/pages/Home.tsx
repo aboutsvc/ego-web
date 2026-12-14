@@ -345,7 +345,7 @@ export default function Home() {
       <section className="border-b border-line bg-surface py-16 lg:py-24">
         <Container>
           <SectionHeader eyebrow="고객지원" heading={quickInquiry.title} />
-          <div className="mt-10 grid grid-cols-1 gap-px border border-line bg-line lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-px border border-line bg-line lg:grid-cols-2">
             {quickInquiry.cards.map((card, i) => (
               <Reveal key={i} delay={i * 60} className="h-full">
                 <article className="flex h-full flex-col bg-paper p-7 transition-shadow duration-200 hover:shadow-[0_2px_16px_rgba(14,27,51,0.09)] lg:p-8">

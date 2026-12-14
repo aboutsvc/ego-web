@@ -110,11 +110,6 @@ export const quickInquiry = {
       body: "제품명, 모델명, 시리얼번호, 장애 증상과 발생 시점 등 A/S 안내에 필요한 정보를 확인할 수 있습니다.",
       cta: { label: "A/S 접수", path: "/support/as" },
     },
-    {
-      title: "카탈로그나 기술자료를 찾고 있나요?",
-      body: "제품별 카탈로그, 매뉴얼, 사양서를 찾을 때 필요한 제품 정보와 자료 확인 방법을 안내합니다.",
-      cta: { label: "기술자료 안내 보기", path: "/support/resources" },
-    },
   ],
 };
 

@@ -84,11 +84,9 @@ export const navItems: NavItem[] = [
     children: [
       { label: "제품·견적 문의", path: "/support/inquiry" },
       { label: "A/S 접수", path: "/support/as" },
-      { label: "기술자료·카탈로그", path: "/support/resources" },
       { label: "공지사항", path: "/support/notice" },
     ],
   },
-  { label: "채용정보", path: "/careers", base: "/careers" },
 ];
 
 export const headerCta = { label: "제품·견적 문의", path: "/support/inquiry" };

@@ -72,7 +72,6 @@ export const supportInquiry = {
     body: "보내주신 내용을 확인한 뒤 담당자가 연락드리겠습니다. 제품 또는 사양 확인에 추가 정보가 필요한 경우 별도로 요청드릴 수 있습니다.",
     followCtas: [
       { label: "홈으로 돌아가기", path: "/" },
-      { label: "기술자료 확인하기", path: "/support/resources" },
     ],
   },
 };
@@ -161,50 +160,8 @@ export const supportAs = {
     body: "보내주신 제품 정보와 증상을 확인한 뒤 담당자가 연락드리겠습니다. 원인 확인 또는 제조사 협의에 추가 자료가 필요한 경우 별도로 요청드릴 수 있습니다.",
     safetyNote: "안전 위험이 지속되는 경우 제품에 접근하지 말고 현장 안전 담당자와 긴급 대응 기관의 안내를 우선 따라주세요.",
     followCtas: [
-      { label: "기술자료 확인하기", path: "/support/resources" },
       { label: "홈으로 돌아가기", path: "/" },
     ],
-  },
-};
-
-/* ──────────────────────────────────────────────
- * 기술자료·카탈로그 (/support/resources)
- * ────────────────────────────────────────────── */
-
-export const supportResources = {
-  hero: {
-    title: "기술자료·카탈로그",
-    sub: "제품 검토와 사용에 필요한 공식 카탈로그, 매뉴얼, 사양서와 관련 문서를 확인하세요.",
-    cta: { label: "찾는 자료 문의하기", path: "/support/inquiry" },
-  },
-  guide: {
-    title: "제품과 모델에 맞는 공식 자료를 확인하세요",
-    body: "카탈로그와 기술자료는 제품 선택과 사용을 위한 참고 자료입니다. 실제 구매, 적용 또는 교체를 검토할 때는 대상 모델, 사양, 발행일과 최신 버전을 다시 확인해 주세요. EGO가 제공하거나 연결하는 LS ELECTRIC 자료의 저작권과 공식 내용은 해당 발행처에 있습니다.",
-  },
-  categories: {
-    title: "자료 분류",
-    items: ["LS ELECTRIC 공식 카탈로그", "제품 매뉴얼", "제품 사양서", "인증서 또는 관련 문서"],
-    note: "자료 분류는 실제 취급·지원 범위가 확인된 항목부터 순차적으로 공개됩니다.",
-  },
-  empty: {
-    message: "현재 공개된 자료가 없습니다. 필요한 제품과 자료 유형을 문의해 주세요.",
-  },
-  external: {
-    title: "LS ELECTRIC 공식 자료",
-    sourceLabel: "외부 공식 사이트",
-    note: "선택하면 LS ELECTRIC 공식 웹사이트의 자료 페이지로 이동합니다.",
-    rights: "자료의 저작권과 이용 조건은 LS ELECTRIC의 기준을 따릅니다.",
-    button: { label: "LS ELECTRIC 공식 자료 보기", url: "https://www.ls-electric.com" },
-  },
-  latest: {
-    title: "적용 전에 최신 버전을 다시 확인해 주세요",
-    body: "제품 사양과 문서는 개정될 수 있습니다. 구매, 설치, 설정, 점검 또는 교체에 사용하기 전 자료의 대상 모델, 개정일과 최신 여부를 확인하세요. 자료 내용과 실제 제품 정보가 다르거나 확인이 어려우면 EGO에 문의해 주세요.",
-  },
-  cta: {
-    title: "원하는 자료를 찾지 못하셨나요?",
-    body: "제품명, 모델명, 필요한 자료 유형과 사용 목적을 알려주시면 공개 가능한 공식 자료를 확인해 안내드립니다.",
-    primary: { label: "기술자료 문의하기", path: "/support/inquiry" },
-    secondary: { label: "A/S 접수", path: "/support/as" },
   },
 };
 

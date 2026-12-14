@@ -13,7 +13,6 @@ export default function BusinessService() {
         title={d.hero.title}
         sub={d.hero.sub}
         primary={d.hero.primary}
-        secondary={d.hero.secondary}
       />
 
       {/* 1. 역할 */}
@@ -136,7 +135,6 @@ export default function BusinessService() {
         title={d.cta.title}
         body={d.cta.body}
         primary={d.cta.primary}
-        secondary={d.cta.secondary}
       />
     </>
   );

@@ -15,9 +15,7 @@ import BusinessService from "./pages/business/BusinessService";
 import { productPageTitles, productsPath } from "./data/products";
 import SupportInquiry from "./pages/support/SupportInquiry";
 import SupportAs from "./pages/support/SupportAs";
-import SupportResources from "./pages/support/SupportResources";
 import SupportNotice from "./pages/support/SupportNotice";
-import Careers from "./pages/Careers";
 
 const homeTitle = `${company.name} | LS ELECTRIC 대리점`;
 const pageLinks = navItems.flatMap((item) => item.children ?? [item]);
@@ -66,9 +64,7 @@ export default function App() {
           <Route path="/customers" element={<Navigate to={productsPath} replace />} />
           <Route path="/support/inquiry" element={<SupportInquiry />} />
           <Route path="/support/as" element={<SupportAs />} />
-          <Route path="/support/resources" element={<SupportResources />} />
           <Route path="/support/notice" element={<SupportNotice />} />
-          <Route path="/careers" element={<Careers />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

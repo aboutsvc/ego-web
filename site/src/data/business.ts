@@ -9,7 +9,6 @@ export const businessSupply = {
     title: "필요한 LS ELECTRIC 제품을 정확히 확인하고 공급합니다",
     sub: "사용 목적과 요구 사양을 확인한 뒤 제품 검토, 견적, 주문, 발주, 납기와 납품 과정을 안내합니다.",
     primary: { label: "제품·견적 문의", path: "/support/inquiry" },
-    secondary: { label: "기술자료 확인", path: "/support/resources" },
   },
   role: {
     title: "제품 선택부터 납품까지 필요한 확인을 이어갑니다",
@@ -75,7 +74,6 @@ export const businessSupply = {
     title: "필요한 제품과 조건을 알려주세요",
     body: "정확한 모델을 모르셔도 사용 목적, 기존 제품 정보와 희망 일정을 보내주시면 확인에 필요한 내용을 안내드립니다.",
     primary: { label: "제품·견적 문의하기", path: "/support/inquiry" },
-    secondary: { label: "기술자료·카탈로그 보기", path: "/support/resources" },
   },
 };
 
@@ -183,7 +181,6 @@ export const businessService = {
     title: "제품 관련 문의와 장애를 접수하고 필요한 지원을 연결합니다",
     sub: "제품 정보와 증상을 확인한 뒤 초기 대응을 안내하고, 필요한 경우 제조사 기술지원, 수리 또는 교체 협의를 지원합니다.",
     primary: { label: "A/S 접수", path: "/support/as" },
-    secondary: { label: "기술자료 확인", path: "/support/resources" },
   },
   role: {
     title: "고객의 요청을 듣고 다음\u00A0지원\u00A0절차를 연결합니다",
@@ -264,6 +261,5 @@ export const businessService = {
     title: "제품 정보와 증상을 보내주세요",
     body: "모델명, 시리얼번호, 장애 증상, 발생 시점과 사진·영상을 함께 보내주시면 확인 절차를 안내드립니다.",
     primary: { label: "A/S 접수하기", path: "/support/as" },
-    secondary: { label: "기술자료 확인하기", path: "/support/resources" },
   },
 };
