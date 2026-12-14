@@ -115,7 +115,6 @@ export const quickInquiry = {
 
 export const bottomCta = {
   title: "제품·견적 문의와 A/S 안내",
-  primary: { label: "제품·견적 문의 양식", path: "/support/inquiry" },
+  primary: { label: "제품·견적 문의", path: "/support/inquiry" },
   secondary: { label: "A/S 접수", path: "/support/as" },
-  contactNote: "제품·견적 문의 양식은 데모이며 입력한 내용은 전송되지 않습니다.",
 };

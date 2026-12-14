@@ -70,13 +70,7 @@ export default function Footer() {
           </address>
         </div>
 
-        {/* 데모 고지 + 저작권 */}
-        <div className="flex flex-col gap-4 border-t border-white/12 py-7 lg:flex-row lg:items-center lg:justify-between">
-          <p className="max-w-2xl text-[0.75rem] leading-[1.7] text-white/45">
-            {footer.demoNotice}
-          </p>
-          <p className="text-[0.75rem] whitespace-nowrap text-white/45">{footer.copyright}</p>
-        </div>
+        <p className="border-t border-white/12 py-7 text-[0.75rem] text-white/45">{footer.copyright}</p>
       </Container>
 
       {/* 하단 블루 라인 */}

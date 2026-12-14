@@ -371,7 +371,6 @@ export default function Home() {
       {/* ── 8. 하단 통합 CTA ── */}
       <CtaBanner
         title={bottomCta.title}
-        note={bottomCta.contactNote}
         primary={bottomCta.primary}
         secondary={bottomCta.secondary}
         showReplyNotice={false}
