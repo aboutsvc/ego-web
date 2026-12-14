@@ -53,6 +53,11 @@ export function DesktopProductNavigation({
   const { collection } = selection;
   const group = selection.group ?? collection.groups[0];
 
+  function openMenu() {
+    if (!open) setSelection(getSelection(pathname));
+    setOpen(true);
+  }
+
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
@@ -67,8 +72,24 @@ export function DesktopProductNavigation({
   return (
     <div
       ref={rootRef}
+      className="flex items-center self-stretch"
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") openMenu();
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse" && !event.currentTarget.querySelector(":focus-visible")) {
+          setOpen(false);
+        }
+      }}
+      onFocus={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget) && event.target.matches(":focus-visible")) {
+          openMenu();
+        }
+      }}
       onBlur={(event) => {
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.matches(":hover")) {
+          setOpen(false);
+        }
       }}
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
@@ -95,8 +116,8 @@ export function DesktopProductNavigation({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => {
-            if (!open) setSelection(getSelection(pathname));
-            setOpen(!open);
+            if (open) setOpen(false);
+            else openMenu();
           }}
           className="flex h-9 w-7 items-center justify-center rounded-sq hover:bg-brand-soft hover:text-brand"
         >

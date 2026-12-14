@@ -85,7 +85,7 @@ export default function Header() {
               </div>
             </div>
 
-            <nav className="hidden items-center gap-1 lg:flex" aria-label="주 메뉴">
+            <nav className="hidden items-center gap-1 self-stretch lg:flex" aria-label="주 메뉴">
               {navItems.map((item) =>
                 item.path === productsPath ? (
                   <DesktopProductNavigation key={item.base} item={item} pathname={pathname} active={isActive(item.base)} />
