@@ -1,0 +1,85 @@
+{
+  "titles": {
+    "/products": "Beyond X™ Power Distribution",
+    "/products/mv-swgr": "Beyond X™ MV SWGR",
+    "/products/mv-swgr/mcsg": "Beyond X™ MCSG",
+    "/products/mv-swgr/extra-high-voltage-switchgear": "Beyond X™ 특고압 일반배전반",
+    "/products/mv-swgr/high-voltage-switchgear": "Beyond X™ 고압 일반배전반",
+    "/products/mv-swgr/c-gis": "Beyond X™ C-GIS",
+    "/products/mv-swgr/dais": "Beyond X™ DAIS",
+    "/products/mv-swgr/rmu": "Beyond X™ 고압가스 부하개폐기 (RMU)",
+    "/products/mv-swgr/c-ais": "Beyond X™ C-AIS",
+    "/products/lv-swgr-mcc": "Beyond X™ LV SWGR & MCC",
+    "/products/lv-swgr-mcc/susol-lv-swgr": "Beyond X™ Susol LV SWGR",
+    "/products/lv-swgr-mcc/solution-2000": "Beyond X™ Solution 2000",
+    "/products/lv-swgr-mcc/gcc-h-v-n": "Beyond X™ GCC H/V/N",
+    "/products/lv-swgr-mcc/smart-mcc": "Beyond X™ Smart MCC",
+    "/products/lv-swgr-mcc/mdb": "Beyond X™ MDB",
+    "/products/lv-swgr-mcc/power-center": "Beyond X™ Power Center",
+    "/products/busway-system": "Beyond X™ Busway System",
+    "/products/busway-system/susol-busway": "Beyond X™ Susol Busway",
+    "/products/busway-system/gh-p-type-busway": "Beyond X™ GH-P Type Busway",
+    "/products/busway-system/susol-mini-busway": "Beyond X™ Susol Mini Busway",
+    "/products/busway-system/nspb": "Beyond X™ NSPB",
+    "/products/transformer": "Beyond X™ Transformer",
+    "/products/transformer/cast-resin-transformer": "Beyond X™ Cast Resin Transformer",
+    "/products/transformer/oil-immersed-transformer": "Beyond X™ Oil-immersed Transformer",
+    "/products/fcl": "Beyond X™ FCL",
+    "/products/aps": "Beyond X™ APS"
+  },
+  "categories": [
+    {
+      "title": "MV SWGR",
+      "href": "/products/mv-swgr",
+      "subtitle": "고압배전반",
+      "image": {
+        "src": "product-media/aaa010001_th-b9658e6a7.png",
+        "alt": ""
+      }
+    },
+    {
+      "title": "LV SWGR & MCC",
+      "href": "/products/lv-swgr-mcc",
+      "subtitle": "저압배전반 & 모터제어반",
+      "image": {
+        "src": "product-media/lv-swgr_th-3a98a3dc4.png",
+        "alt": ""
+      }
+    },
+    {
+      "title": "Busway System",
+      "href": "/products/busway-system",
+      "image": {
+        "src": "product-media/susol_busway-0-4-7d89a9f2a.png",
+        "alt": ""
+      }
+    },
+    {
+      "title": "Transformer",
+      "href": "/products/transformer",
+      "subtitle": "배전변압기",
+      "image": {
+        "src": "product-media/aaa010004_th-f6495c57b.png",
+        "alt": ""
+      }
+    },
+    {
+      "title": "FCL",
+      "href": "/products/fcl",
+      "subtitle": "전류제한기",
+      "image": {
+        "src": "product-media/aaa010005_th-b8d05c44d.png",
+        "alt": ""
+      }
+    },
+    {
+      "title": "APS",
+      "href": "/products/aps",
+      "subtitle": "Arc Protection System",
+      "image": {
+        "src": "product-media/aaa010006_th-5597f8fcb.png",
+        "alt": ""
+      }
+    }
+  ]
+}

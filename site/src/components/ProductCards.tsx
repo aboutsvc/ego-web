@@ -1,0 +1,48 @@
+import { Link } from "react-router-dom";
+import { productAsset, type ProductLink } from "../data/products";
+
+export default function ProductCards({ items }: { items: ProductLink[] }) {
+  const cardClass = "group flex h-full flex-col overflow-hidden border border-line bg-paper transition-colors hover:border-brand";
+  return (
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map(({ title, subtitle, href, image }) => {
+        const content = (
+          <>
+            {image && (
+              <div className="flex aspect-[16/10] items-center justify-center border-b border-line bg-surface p-4">
+                <img
+                  src={productAsset(image.src)}
+                  alt={image.alt}
+                  className="h-full w-full object-contain"
+                  loading="lazy"
+                />
+              </div>
+            )}
+            <div className="flex flex-1 items-center justify-between gap-4 p-5">
+              <div>
+                <h3 className="text-base font-bold text-ink group-hover:text-brand">{title}</h3>
+                {subtitle && <p className="mt-1.5 text-sm text-muted">{subtitle}</p>}
+              </div>
+              <span className="shrink-0 text-brand" aria-hidden="true">
+                {href.startsWith("/") ? "→" : "↗"}
+              </span>
+            </div>
+          </>
+        );
+
+        return (
+          <li key={`${href}-${title}`}>
+            {href.startsWith("/") ? (
+              <Link to={href} className={cardClass}>{content}</Link>
+            ) : (
+              <a href={href} target="_blank" rel="noopener noreferrer" className={cardClass}>
+                {content}
+                <span className="sr-only"> (새 탭)</span>
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

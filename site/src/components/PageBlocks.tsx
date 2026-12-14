@@ -14,16 +14,20 @@ export function Section({
   heading,
   lead,
   tone = "paper",
+  id,
   children,
 }: {
   eyebrow?: string;
   heading?: string;
   lead?: string;
   tone?: "paper" | "surface";
+  id?: string;
   children?: ReactNode;
 }) {
   return (
     <section
+      id={id}
+      tabIndex={id ? -1 : undefined}
       className={`border-b border-line py-14 lg:py-20 ${
         tone === "surface" ? "bg-surface" : "bg-paper"
       }`}
