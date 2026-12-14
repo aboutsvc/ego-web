@@ -1,8 +1,8 @@
-name: Deploy demo sites to GitHub Pages
+name: Deploy final site to GitHub Pages
 
 on:
   push:
-    branches: [main, claude/ezio-corporate-website-concepts-1bpcgq]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,16 +22,14 @@ jobs:
 
       - uses: jdx/mise-action@v5.6.0
 
-      - name: Build final site and concepts
+      - name: Build final site
         run: |
-          mkdir -p _site
-          cp deploy/index.html _site/index.html
-          for c in site concept-01-industrial concept-02-corporate concept-03-technology concept-04-minimal concept-05-korean-enterprise concept-06-korean-classic; do
-            echo "=== Building $c ==="
-            (cd "$c" && yarn install --immutable && yarn build)
-            mkdir -p "_site/$c"
-            cp -r "$c/dist/." "_site/$c/"
-          done
+          cd site
+          yarn install --immutable
+          yarn build
+          mkdir -p ../_site
+          cp -r dist/. ../_site/
+          echo "ego-electric.com" > ../_site/CNAME
 
       - uses: actions/upload-pages-artifact@v3
         with:
