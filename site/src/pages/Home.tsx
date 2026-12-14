@@ -6,6 +6,7 @@ import SectionHeader from "../components/SectionHeader";
 import CtaBanner from "../components/CtaBanner";
 import ProductCards from "../components/ProductCards";
 import { productCategoryCards, productsPath } from "../data/products";
+import { productMenuLabel } from "../data/site";
 import { Checklist } from "../components/PageBlocks";
 import { RefineryDusk, RelayPanel, SwitchgearRoom } from "../components/scenes";
 import {
@@ -324,10 +325,10 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── 6. 제품 소개 ── */}
+      {/* ── 6. 제품소개 ── */}
       <section className="border-b border-line bg-paper py-16 lg:py-24">
         <Container>
-          <SectionHeader eyebrow="제품 소개" heading="Power Distribution" />
+          <SectionHeader eyebrow={productMenuLabel} heading="Power Distribution" />
           <div className="mt-10">
             <ProductCards items={productCategoryCards} />
           </div>
@@ -335,7 +336,7 @@ export default function Home() {
             to={productsPath}
             className="mt-8 inline-flex items-center gap-2 bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-dark"
           >
-            전체 제품 소개 보기 <span aria-hidden="true">→</span>
+            전체 {productMenuLabel} 보기 <span aria-hidden="true">→</span>
           </Link>
         </Container>
       </section>

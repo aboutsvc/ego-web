@@ -15,6 +15,7 @@ import {
   type ProductPage,
   type ProductSection,
 } from "../../data/products";
+import { productMenuLabel } from "../../data/site";
 
 function loadCatalog(load: () => Promise<{ default: unknown }>) {
   return lazy(async () => {
@@ -211,7 +212,7 @@ export default function Products() {
     );
     return (
       <>
-        <PageHero eyebrow="LS ELECTRIC" title="제품 소개" />
+        <PageHero eyebrow="LS ELECTRIC" title={productMenuLabel} />
         <Section>
           <ProductCards items={collections} heading="h2" />
         </Section>
@@ -234,7 +235,7 @@ function ProductDetails({ page }: { page: ProductPage }) {
   return (
     <div className="product-detail">
       <PageHero
-        eyebrow="제품 소개"
+        eyebrow={productMenuLabel}
         title={page.title}
         visual={heroImage && (
           <div className="flex max-w-sm justify-center bg-paper p-4 lg:justify-self-end">
@@ -262,7 +263,7 @@ function ProductDetails({ page }: { page: ProductPage }) {
           <nav aria-label="제품 분류">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
               <li className="flex items-center gap-2">
-                <Link to={productsPath} className="text-brand hover:underline">제품 소개</Link>
+                <Link to={productsPath} className="text-brand hover:underline">{productMenuLabel}</Link>
                 <span aria-hidden="true">/</span>
               </li>
               {page.parents.map((parent) => (

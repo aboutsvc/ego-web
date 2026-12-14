@@ -190,7 +190,7 @@ export function DesktopProductNavigation({
 
       <div
         id={panelId}
-        aria-label="제품 소개 하위 메뉴"
+        aria-label={`${item.label} 하위 메뉴`}
         hidden={!open}
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-108px)] overflow-y-auto border-y border-line bg-paper shadow-[0_12px_28px_rgba(14,27,51,0.14)]"
       >

@@ -52,6 +52,8 @@ export interface NavItem {
   children?: NavChild[];
 }
 
+export const productMenuLabel = "제품소개";
+
 export const navItems: NavItem[] = [
   {
     label: "회사소개",
@@ -74,7 +76,7 @@ export const navItems: NavItem[] = [
       { label: "기술지원 및 A/S", path: "/business/service" },
     ],
   },
-  { label: "제품 소개", path: "/products", base: "/products" },
+  { label: productMenuLabel, path: "/products", base: "/products" },
   {
     label: "고객지원",
     path: "/support/inquiry",
