@@ -42,7 +42,7 @@ export default function Header() {
   const isActive = (base: string) => pathname === base || pathname.startsWith(`${base}/`);
 
   return (
-    <header className="sticky top-0 z-50">
+    <header id="site-header" className="sticky top-0 z-50">
       {/* 상단 얇은 유틸리티 바 */}
       <div className="hidden bg-navy text-white/70 lg:block">
         <Container>

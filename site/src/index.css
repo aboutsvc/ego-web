@@ -122,6 +122,14 @@
 
 /* 제품 사양은 제조사의 표와 목록 구조를 EGO의 섹션 안에서 유지한다. */
 @layer components {
+  .product-section-navigation {
+    top: var(--product-header-height, 65px);
+  }
+
+  .product-detail > section[id] {
+    scroll-margin-top: var(--product-section-offset, 130px);
+  }
+
   .product-html {
     font-size: 0.9375rem;
     line-height: 1.75;

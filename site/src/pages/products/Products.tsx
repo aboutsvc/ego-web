@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation } from "react-router-dom";
 import Container from "../../components/Container";
 import PageHero from "../../components/PageHero";
 import ProductCards from "../../components/ProductCards";
+import ProductSectionNavigation from "./ProductSectionNavigation";
 import { Section } from "../../components/PageBlocks";
 import {
   powerDistributionPath,
@@ -227,9 +228,11 @@ export default function Products() {
 
 function ProductDetails({ page }: { page: ProductPage }) {
   const heroImage = page.image ?? page.thumbnail;
+  const sections = page.sections.map((section, index) => ({ ...section, id: `product-section-${index}` }));
+  const navigationItems = sections.filter(({ title }) => title);
 
   return (
-    <>
+    <div className="product-detail">
       <PageHero
         eyebrow="제품 소개"
         title={page.title}
@@ -256,7 +259,7 @@ function ProductDetails({ page }: { page: ProductPage }) {
 
       <div className="border-b border-line bg-paper">
         <Container className="py-4">
-          <nav aria-label="제품 분류" className="mb-3">
+          <nav aria-label="제품 분류">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
               <li className="flex items-center gap-2">
                 <Link to={productsPath} className="text-brand hover:underline">제품 소개</Link>
@@ -271,29 +274,12 @@ function ProductDetails({ page }: { page: ProductPage }) {
               <li aria-current="page">{page.label}</li>
             </ol>
           </nav>
-          {page.sections.some((section) => section.title) && (
-            <nav aria-label="이 페이지의 내용" className="flex flex-wrap gap-x-5 gap-y-2">
-              {page.sections.map((section, index) => section.title && (
-                <button
-                  key={index}
-                  type="button"
-                  className="py-1 text-sm font-semibold text-ink hover:text-brand hover:underline"
-                  onClick={() => {
-                    const target = document.getElementById(`product-section-${index}`);
-                    target?.focus({ preventScroll: true });
-                    target?.scrollIntoView({ block: "start" });
-                  }}
-                >
-                  {section.title}
-                </button>
-              ))}
-            </nav>
-          )}
         </Container>
       </div>
+      {navigationItems.length > 0 && <ProductSectionNavigation key={page.path} items={navigationItems} />}
 
-      {page.sections.map((section, index) => (
-        <Section key={index} id={`product-section-${index}`} heading={section.title} tone={index % 2 ? "surface" : "paper"}>
+      {sections.map((section, index) => (
+        <Section key={section.id} id={section.id} heading={section.title} tone={index % 2 ? "surface" : "paper"}>
           <div className={section.title ? "mt-7" : undefined}>
             <SectionContent page={page} section={section} />
           </div>
@@ -304,6 +290,6 @@ function ProductDetails({ page }: { page: ProductPage }) {
           LS ELECTRIC 원본 페이지 보기 (새 탭) ↗
         </a>
       </Container>
-    </>
+    </div>
   );
 }
