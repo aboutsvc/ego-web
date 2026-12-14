@@ -212,7 +212,7 @@ export default function Header() {
           }
         }}
         className={`overflow-hidden border-b border-line bg-paper lg:hidden ${
-          open ? "max-h-[80vh] overflow-y-auto" : "max-h-0 border-b-0"
+          open ? "max-h-[min(80dvh,calc(100dvh-4rem-1px))] overflow-y-auto" : "max-h-0 border-b-0"
         }`}
         style={{ transition: "max-height 0.28s ease" }}
       >
