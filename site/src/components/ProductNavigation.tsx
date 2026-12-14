@@ -12,7 +12,6 @@ function getSelection(pathname: string) {
     );
     if (group || collection.href === path) return { collection, group };
   }
-  return { collection: productCollections[0], group: undefined };
 }
 
 function Chevron({ expanded }: { expanded: boolean }) {
@@ -30,10 +29,7 @@ function Chevron({ expanded }: { expanded: boolean }) {
   );
 }
 
-const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `block rounded-sq px-3 py-2.5 text-sm hover:bg-brand-soft hover:text-brand ${
-    isActive ? "bg-brand-soft font-semibold text-brand" : "text-ink"
-  }`;
+const desktopLinkClass = "block rounded-sq px-3 py-2 text-sm hover:bg-brand-soft hover:text-brand aria-[current=page]:bg-brand-soft aria-[current=page]:font-semibold aria-[current=page]:text-brand";
 
 export function DesktopProductNavigation({
   item,
@@ -45,16 +41,14 @@ export function DesktopProductNavigation({
   active: boolean;
 }) {
   const panelId = useId();
-  const linksId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const [selection, setSelection] = useState(() => getSelection(pathname));
-  const { collection } = selection;
-  const group = selection.group ?? collection.groups[0];
+  const [expandedCollection, setExpandedCollection] = useState<string>();
+  const current = getSelection(pathname);
 
   function openMenu() {
-    if (!open) setSelection(getSelection(pathname));
+    if (!open) setExpandedCollection(current?.collection.href);
     setOpen(true);
   }
 
@@ -133,85 +127,65 @@ export function DesktopProductNavigation({
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-108px)] overflow-y-auto border-y border-line bg-paper shadow-[0_12px_28px_rgba(14,27,51,0.14)]"
       >
         <Container className="py-6">
-          {productCollections.length > 1 && (
-            <div className="mb-4 flex flex-wrap gap-x-8 gap-y-3 border-b border-line pb-4">
-              {productDivisions.map((division) => (
-                <div key={division.title} className="flex items-center gap-2">
-                  <span className="text-sm font-semibold text-muted">{division.title}</span>
-                  {division.collections.map((entry) => (
-                    <button
-                      key={entry.href}
-                      type="button"
-                      aria-pressed={entry.href === collection.href}
-                      onClick={() => setSelection({ collection: entry, group: undefined })}
-                      className="rounded-sq px-3 py-2 text-sm hover:bg-brand-soft aria-pressed:bg-brand-soft aria-pressed:font-semibold aria-pressed:text-brand"
-                    >
-                      {entry.title}
-                    </button>
-                  ))}
-                </div>
-              ))}
-            </div>
-          )}
-
-          <NavLink
-            to={collection.href}
-            end
-            onClick={() => setOpen(false)}
-            className="inline-flex items-center gap-2 py-1.5 text-sm font-semibold text-brand hover:underline"
+          <div
+            className="grid items-start gap-6"
+            style={{ gridTemplateColumns: productDivisions.map(({ collections }) => `minmax(0, ${collections.length}fr)`).join(" ") }}
           >
-            {collection.title} 전체 보기 <span aria-hidden="true">→</span>
-          </NavLink>
+            {productDivisions.map((division, divisionIndex) => {
+              const headingId = `${panelId}-${divisionIndex}`;
 
-          <div className="mt-3 grid grid-cols-[minmax(13rem,1fr)_minmax(0,3fr)] divide-x divide-line border border-line">
-            <ul aria-label="제품군" className="space-y-1 bg-surface p-3">
-              {collection.groups.map((entry) => (
-                <li key={entry.href}>
-                  {entry.products.length ? (
-                    <button
-                      type="button"
-                      aria-pressed={entry.href === group?.href}
-                      aria-controls={linksId}
-                      onClick={() => setSelection({ collection, group: entry })}
-                      onMouseEnter={() => setSelection({ collection, group: entry })}
-                      className="flex w-full items-center justify-between gap-2 rounded-sq px-3 py-2.5 text-left text-sm hover:bg-brand-soft aria-pressed:bg-brand-soft aria-pressed:font-semibold aria-pressed:text-brand"
-                    >
-                      {entry.title} <span aria-hidden="true">›</span>
-                    </button>
-                  ) : (
-                    <NavLink to={entry.href} end className={desktopLinkClass} onClick={() => setOpen(false)}>
-                      {entry.title} <span aria-hidden="true" className="float-right">→</span>
-                    </NavLink>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <div id={linksId} className="min-w-0 px-6 py-4">
-              {group && (
-                <>
-                  <h2 className="text-base font-bold text-ink">{group.title}</h2>
-                  <NavLink
-                    to={group.href}
-                    end
-                    onClick={() => setOpen(false)}
-                    className="mt-1 inline-block py-1.5 text-sm font-semibold text-brand hover:underline"
-                  >
-                    {group.title} {group.products.length ? "목록 보기" : "보기"} <span aria-hidden="true">→</span>
-                  </NavLink>
-                  {group.products.length > 0 && (
-                    <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-0.5 border-t border-line pt-2">
-                      {group.products.map((product) => (
-                        <li key={product.href}>
-                          <NavLink to={product.href} end className={desktopLinkClass} onClick={() => setOpen(false)}>
-                            {product.title}
-                          </NavLink>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </>
-              )}
-            </div>
+              return (
+                <section key={division.title} aria-labelledby={headingId}>
+                  <h2 id={headingId} className="mb-3 border-b border-line pb-2 text-sm font-bold text-brand">
+                    {division.title}
+                  </h2>
+                  <div className="grid auto-cols-fr grid-flow-col items-start gap-4">
+                    {division.collections.map((entry, index) => {
+                      const expanded = entry.href === expandedCollection;
+                      const groupListId = `${headingId}-${index}`;
+
+                      return (
+                        <div key={entry.href} className={`min-w-0 rounded-sq border ${expanded ? "border-brand-tint" : "border-line"}`}>
+                          <button
+                            type="button"
+                            aria-expanded={expanded}
+                            aria-controls={groupListId}
+                            onClick={() => setExpandedCollection(expanded ? undefined : entry.href)}
+                            className="flex w-full items-center justify-between gap-3 bg-surface px-4 py-3 text-left text-sm font-semibold text-ink hover:bg-brand-soft hover:text-brand aria-expanded:bg-brand-soft aria-expanded:text-brand"
+                          >
+                            {entry.title} <Chevron expanded={expanded} />
+                          </button>
+                          <ul id={groupListId} hidden={!expanded} className="space-y-0.5 border-t border-line p-1">
+                            <li className="border-b border-line pb-0.5">
+                              <NavLink
+                                to={entry.href}
+                                end
+                                onClick={() => setOpen(false)}
+                                className={`${desktopLinkClass} font-semibold text-brand`}
+                              >
+                                {entry.title} 전체 보기 <span aria-hidden="true">→</span>
+                              </NavLink>
+                            </li>
+                            {entry.groups.map((group) => (
+                              <li key={group.href}>
+                                <NavLink
+                                  to={group.href}
+                                  end
+                                  onClick={() => setOpen(false)}
+                                  className={`${desktopLinkClass} ${group.href === current?.group?.href ? "bg-brand-soft font-semibold text-brand" : "text-ink"}`}
+                                >
+                                  {group.title}
+                                </NavLink>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })}
           </div>
         </Container>
       </div>
@@ -297,7 +271,7 @@ export function MobileProductNavigation({
   const panelId = useId();
   const current = getSelection(pathname);
   const [open, setOpen] = useState(active);
-  const [collection, setCollection] = useState(current.collection);
+  const [collection, setCollection] = useState(current?.collection ?? productCollections[0]);
 
   return (
     <div className="border-b border-line">
@@ -337,7 +311,7 @@ export function MobileProductNavigation({
         <MobileProductCollection
           key={collection.href}
           collection={collection}
-          initialGroup={collection.href === current.collection.href ? current.group : undefined}
+          initialGroup={collection.href === current?.collection.href ? current.group : undefined}
           onNavigate={onNavigate}
         />
       </div>
