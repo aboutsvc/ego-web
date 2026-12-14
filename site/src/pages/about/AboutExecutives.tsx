@@ -28,7 +28,7 @@ export default function AboutExecutives() {
               {d.ceoMessage.signature}
             </p>
           </Reveal>
-          <Reveal delay={60} className="order-first mx-auto w-full max-w-[380px] lg:order-none lg:col-span-5 lg:mr-0">
+          <Reveal delay={60} className="order-first mx-auto w-4/5 max-w-[304px] lg:order-none lg:col-span-5 lg:mr-0">
             <img {...d.ceoMessage.photo} loading="lazy" className="block h-auto w-full rounded-sq" />
           </Reveal>
         </div>
