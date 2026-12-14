@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Container from "../../components/Container";
 import PageHero from "../../components/PageHero";
 import { Section } from "../../components/PageBlocks";
 import { supportAs as d } from "../../data/support";
@@ -34,6 +35,23 @@ export default function SupportAs() {
         title="A/S 접수"
         sub="LS ELECTRIC 국내 서비스센터의 제품별 연락처를 확인하세요."
       />
+
+      <section aria-labelledby="as-consultation" className="border-b border-line bg-brand-soft py-7 sm:py-9">
+        <Container className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 id="as-consultation" className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+              신속한 서비스, 든든한 기술상담
+            </h2>
+            <p className="mt-2 text-sm text-muted">LS ELECTRIC 기술상담센터 · 전국 어디서나</p>
+          </div>
+          <a
+            href={`tel:${d.consultationPhone}`}
+            className="inline-flex min-h-11 items-center rounded-[3px] bg-brand px-5 py-2.5 text-lg font-bold whitespace-nowrap text-white transition-colors hover:bg-brand-dark"
+          >
+            {d.consultationPhone}
+          </a>
+        </Container>
+      </section>
 
       <Section heading="전력기기">
         <TableScroll label="전력기기 서비스센터">

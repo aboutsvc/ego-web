@@ -82,6 +82,7 @@ export const supportInquiry = {
 
 export const supportAs = {
   source: "https://www.ls-electric.com/ko/service/info",
+  consultationPhone: "1544-2080",
   devices: [
     {
       region: "서울/경기/강원",
