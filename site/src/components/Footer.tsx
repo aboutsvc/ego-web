@@ -58,6 +58,13 @@ export default function Footer() {
 
         <div className="border-t border-white/12 py-6">
           <address className="flex flex-wrap gap-x-8 gap-y-2 text-[0.8125rem] leading-[1.7] text-white/65 not-italic">
+            <span>{company.legalName}</span>
+            <span className="flex flex-wrap gap-x-2">
+              <span>대표이사</span>
+              <Link to="/about/executives" className="transition-colors duration-150 hover:text-white">
+                {company.ceoName}
+              </Link>
+            </span>
             <Link to="/about/workplace" className="transition-colors duration-150 hover:text-white">
               {company.address}
             </Link>

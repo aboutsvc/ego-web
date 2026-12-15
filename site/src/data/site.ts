@@ -113,7 +113,7 @@ export const replyNotice =
 
 export const footer = {
   intro: company.footerIntro,
-  copyright: "Copyright © EGO. All rights reserved.",
+  copyright: `Copyright © ${new Date().getFullYear()} ${company.legalName} (${company.name}). All rights reserved.`,
 } as const;
 
 /* ──────────────────────────────────────────────
