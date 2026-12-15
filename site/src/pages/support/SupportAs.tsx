@@ -3,6 +3,7 @@ import customerServiceIcon from "../../assets/ls-customer-service.png";
 import Container from "../../components/Container";
 import PageHero from "../../components/PageHero";
 import { Section } from "../../components/PageBlocks";
+import { company } from "../../data/site";
 import { supportAs as d } from "../../data/support";
 
 const tableClass = "w-full min-w-[720px] border-collapse bg-paper text-left text-[0.875rem] leading-[1.65] text-ink";
@@ -58,6 +59,18 @@ export default function SupportAs() {
           </div>
         </Container>
       </section>
+
+      <Section tone="surface" heading={d.ego.title}>
+        <div className="mt-6 rounded-[3px] border border-line bg-paper p-6 lg:p-8">
+          <p className="max-w-3xl text-[0.9063rem] leading-[1.85] text-ink/85">{d.ego.body}</p>
+          <a
+            href={`mailto:${company.email}?subject=${encodeURIComponent(d.ego.subject)}`}
+            className="mt-3 inline-flex min-h-11 items-center break-all font-semibold text-brand underline underline-offset-4 hover:text-brand-dark"
+          >
+            {company.email}
+          </a>
+        </div>
+      </Section>
 
       <Section heading="전력기기">
         <TableScroll label="전력기기 서비스센터">

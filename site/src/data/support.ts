@@ -80,6 +80,11 @@ export const supportInquiry = {
 export const supportAs = {
   source: "https://www.ls-electric.com/ko/service/info",
   consultationPhone: "1544-2080",
+  ego: {
+    title: "EGO에 A/S 접수하기",
+    body: "EGO를 통해 구매하신 제품의 A/S는 이메일로 접수해 주세요. 제품명·모델명, 증상, 설치 현장과 연락처를 보내주시면 확인 후 제조사 서비스센터와 연결해 드립니다.",
+    subject: "A/S 접수",
+  },
   devices: [
     {
       region: "서울/경기/강원",
