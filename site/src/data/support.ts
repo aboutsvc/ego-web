@@ -50,7 +50,7 @@ export const supportInquiry = {
     title: "문의 작성하기",
     topNote:
       "정확한 견적을 위해 제품 모델, 사양, 수량, 희망 납기와 납품 장소를 가능한 범위에서 작성해 주세요. 영업비밀, 주민등록번호, 계정 비밀번호 등 문의 처리에 불필요한 민감 정보는 첨부하지 마세요.",
-    categories: ["제품 문의", "견적 요청", "납기 문의", "대체 제품 검토", "기술자료 요청", "기타"],
+    categories: ["제품 문의", "견적 요청", "납기 문의", "납품·현장 문의", "대체 제품 검토", "기술자료 요청", "기타"],
     privacyLabel: "개인정보 수집·이용에 동의합니다.",
     privacyDesc:
       "수집 항목: 회사명, 이름, 전화번호, 이메일, 문의 내용 등 이메일로 보내신 항목 · 수집 목적: 제품·견적 문의 확인, 회신, 상담 이력 관리 · 동의를 거부할 수 있으나, 필수 정보 수집에 동의하지 않으면 전자메일 작성을 진행할 수 없습니다.",
@@ -80,6 +80,11 @@ export const supportInquiry = {
 export const supportAs = {
   source: "https://www.ls-electric.com/ko/service/info",
   consultationPhone: "1544-2080",
+  ego: {
+    title: "EGO에 A/S 접수하기",
+    body: "EGO를 통해 구매하신 제품의 A/S는 이메일로 접수해 주세요. 제품명·모델명, 증상, 설치 현장과 연락처를 보내주시면 확인 후 제조사 서비스센터와 연결해 드립니다.",
+    subject: "A/S 접수",
+  },
   devices: [
     {
       region: "서울/경기/강원",
@@ -138,10 +143,10 @@ export const supportAs = {
 export const supportNotice = {
   hero: {
     title: "공지사항",
-    sub: "EGO의 운영, 고객지원, 자료와 주요 변경사항을 안내드립니다.",
+    sub: "EGO의 운영, 고객지원과 주요 변경사항을 안내드립니다.",
   },
   intro:
-    "운영시간, 휴무, 연락처, 제품·A/S 문의 절차와 기술자료 업데이트 등 고객이 알아야 할 소식을 전합니다.",
+    "운영시간, 휴무, 연락처, 제품·A/S 문의 절차 변경 등 고객이 알아야 할 소식을 전합니다.",
   emptyState: "등록된 공지사항이 없습니다.",
   cta: {
     title: "공지에서 찾지 못한 내용은 고객지원 문의를 이용해 주세요.",
