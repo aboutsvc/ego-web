@@ -135,9 +135,11 @@ export default function SupportAs() {
           출처{" "}
           <a
             href={d.source}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-semibold text-brand underline underline-offset-4 hover:text-brand-dark"
           >
-            LS ELECTRIC 서비스센터 안내
+            LS ELECTRIC 서비스센터 안내 (새 탭) ↗
           </a>
         </p>
       </Section>
