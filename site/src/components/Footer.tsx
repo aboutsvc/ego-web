@@ -1,7 +1,15 @@
 import { Link } from "react-router-dom";
 import Container from "./Container";
 import Logo from "./Logo";
+import { productCollections } from "../data/products";
 import { company, footer, navItems } from "../data/site";
+
+// 제품소개는 내비게이션 데이터에 하위 메뉴가 없으므로 제품 분류를 하위 항목으로 표시한다.
+const footerNav = navItems.map((item) =>
+  item.base === "/products"
+    ? { ...item, children: productCollections.map(({ title, href }) => ({ label: title, path: href })) }
+    : item,
+);
 
 export default function Footer() {
   return (
@@ -22,19 +30,19 @@ export default function Footer() {
           </div>
 
           {/* 사이트맵 */}
-          <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-5 lg:gap-x-4">
-            {navItems.map((item) => (
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-4 lg:gap-x-4">
+            {footerNav.map((item) => (
               <div key={item.base}>
                 <p className="text-[0.6875rem] font-semibold tracking-[0.14em] text-white/40">
-                  {item.children ? (
-                    item.label
-                  ) : (
+                  {item.base === "/products" ? (
                     <Link
                       to={item.path}
                       className="transition-colors duration-150 hover:text-white"
                     >
                       {item.label}
                     </Link>
+                  ) : (
+                    item.label
                   )}
                 </p>
                 {item.children && (
