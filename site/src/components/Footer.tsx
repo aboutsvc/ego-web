@@ -77,7 +77,7 @@ export default function Footer() {
               {company.address}
             </Link>
             <span className="flex flex-wrap gap-x-2">
-              <span>방문 문의</span>
+              <span>이메일</span>
               <a href={`mailto:${company.email}`} className="transition-colors duration-150 hover:text-white">
                 {company.email}
               </a>
